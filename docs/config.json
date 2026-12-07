@@ -1,0 +1,5 @@
+{
+  "repositoryUrl": "https://github.com/modforge2/spotify-tj",
+  "libraryUrl": "./data/library.json",
+  "pageSize": 50
+}

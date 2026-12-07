@@ -1,0 +1,13 @@
+{
+  "repository": "modforge2/spotify-tj",
+  "spotify_client_id": "5675c07ead3f4661996d40b734bde0e8",
+  "redirect_uri": "http://127.0.0.1:8000/callback",
+  "spotify_api_base": "https://api.spotify.com/v1",
+  "spotify_token_url": "https://accounts.spotify.com/api/token",
+  "spotify_authorize_url": "https://accounts.spotify.com/authorize",
+  "karaoke_search_url": "https://api.manana.kr/karaoke/song/{title}/tj.json",
+  "output": "docs/data/library.json",
+  "aliases": "config/aliases.json",
+  "overrides": "config/overrides.json",
+  "request_timeout_seconds": 30
+}
