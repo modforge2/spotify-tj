@@ -1,6 +1,6 @@
 {
   "repository": "modforge2/spotify-tj",
-  "spotify_client_id": "5675c07ead3f4661996d40b734bde0e8",
+  "spotify_client_id": "ed6a1dd66c5145f78dd719e4f7f1b630",
   "redirect_uri": "http://127.0.0.1:8000/callback",
   "spotify_api_base": "https://api.spotify.com/v1",
   "spotify_token_url": "https://accounts.spotify.com/api/token",
