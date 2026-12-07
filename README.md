@@ -1,0 +1,83 @@
+# LIKED → LIVE
+
+Spotify 좋아요 곡을 TJ 노래방 리스트로. [웹사이트](https://modforge2.github.io/spotify-tj/) · [동기화 실행 기록](https://github.com/modforge2/spotify-tj/actions)
+
+- 매주 **금요일 오전 9시, 한국 시간**에 현재 좋아요 목록 전체를 가져옵니다.
+- 제목과 가수가 일치하는 TJ 번호를 저장합니다. 중복 후보·번역 제목은 확인 필요로 표시합니다.
+- **랜덤으로 한 곡 뽑기**는 현재 검색·필터 안에서 선택하고, 바로 직전 TJ 번호는 다시 뽑지 않습니다.
+- 검색, 번호 복사, Spotify 링크, 모바일 화면을 지원합니다.
+- 실패 시 기존 목록·사이트를 유지합니다. 성공한 스냅샷은 `docs/data/library.json`과 Git 커밋 이력에 남습니다. 별도 백업 파일은 만들지 않습니다.
+
+> 공개 사이트입니다. 곡 목록과 이전 커밋의 목록도 공개됩니다. Spotify 인증 정보는 GitHub Actions Secrets에만 저장하며 웹사이트에 전달하지 않습니다.
+
+## 최초 연결
+
+Spotify 앱에 등록된 Redirect URI는 **`http://127.0.0.1:8000/callback`**입니다. 그대로 사용합니다.
+
+1. 사용자 PC에 Python 3.12 이상과 [GitHub CLI](https://cli.github.com/)를 설치합니다.
+2. 터미널에서 다음을 실행합니다. `gh auth login`에서는 이 저장소 소유 계정으로 로그인합니다.
+
+   ```sh
+   gh auth login
+   gh repo clone modforge2/spotify-tj
+   cd spotify-tj
+   python scripts/connect_spotify.py
+   ```
+
+   macOS/Linux에서 `python`이 없다면 `python3`, Windows에서는 `py`를 사용하세요.
+
+3. Client ID는 등록되어 있으므로 Enter. **Client Secret은 터미널의 숨김 입력창에만 입력**합니다. 채팅이나 소스 코드에 넣지 마세요.
+4. 열린 Spotify 화면에서 좋아요 곡 읽기를 허용합니다. 앱이 Development Mode라면 사용하는 Spotify 계정이 앱의 허용 사용자여야 하며 Spotify의 현재 계정·앱 요건을 충족해야 합니다.
+5. 스크립트가 다음 Secrets를 저장하고 첫 동기화를 실행합니다.
+
+   | Secret | 용도 |
+   | --- | --- |
+   | `SPOTIFY_CLIENT_ID` | Spotify 앱 식별자 |
+   | `SPOTIFY_CLIENT_SECRET` | 서버 측 토큰 교환 |
+   | `SPOTIFY_REFRESH_TOKEN` | 매주 사용자 재로그인 없이 조회 |
+
+**스크립트는 반드시 본인 PC에서 실행하세요.** Redirect URI의 `127.0.0.1`은 Spotify 인증 브라우저와 같은 PC여야 합니다. 포트 8000이 사용 중이면 해당 프로그램을 종료하거나, Spotify 앱에 다른 loopback URI를 등록하고 `--redirect-uri http://127.0.0.1:8888/callback`을 지정하세요.
+
+GitHub Secrets 저장 권한이 없으면 저장소 관리자 계정으로 `gh auth login` 후 다시 실행하세요. 비밀키를 명령 인수에 직접 넣지 않습니다.
+
+## GitHub Pages
+
+저장소 **Settings → Pages → Source → GitHub Actions**를 선택합니다. `Sync Spotify & publish site` 워크플로가 성공하면 위 웹사이트 주소로 접속할 수 있습니다. 최초 인증 전에는 연결 안내와 빈 목록이 표시됩니다. 가짜 좋아요 곡은 넣지 않습니다.
+
+수동 갱신은 **Actions → Sync Spotify & publish site → Run workflow**. 화면의 새로고침은 이미 저장된 JSON만 다시 읽으며 Spotify 동기화를 실행하지 않습니다.
+
+GitHub 예약 실행은 지연될 수 있습니다. 공개 저장소에 60일간 활동이 없으면 GitHub가 예약 실행을 중지할 수 있습니다. 이 프로젝트는 성공한 주간 동기화마다 시각을 포함한 커밋을 저장하지만, 장기 인증 오류 등이 있으면 Actions에서 예약을 다시 활성화하세요.
+
+## TJ 매칭과 수정
+
+TJ 검색 데이터는 [Manana Karaoke API](https://api.manana.kr/karaoke/song/missing)의 `GET /karaoke/song/{title}/tj.json`을 사용합니다. TJ 공식 API가 아닌 제3자 데이터라 최신성·정확성을 보장하지 않습니다. 번호가 중요한 경우 TJ 기기에서도 확인하세요.
+
+- 대소문자, 공백, 문장부호와 유니코드 표기 차이를 정규화합니다.
+- 가수·곡명 별칭은 `config/aliases.json`으로 설정합니다. 예: `BTS` ↔ `방탄소년단`.
+- 제목+가수 일치 후보가 하나일 때만 자동 확정합니다. 동명이곡, 다른 가수, 라이브·리믹스 등 다른 버전을 임의로 합치지 않습니다.
+- 여러 일치 후보나 유사 후보는 **확인 필요**, 검색 결과가 없으면 **미확인**입니다. 미확인은 TJ 미수록을 뜻하지 않습니다.
+- 수동 확정은 `config/overrides.json`에서 Spotify 트랙 ID로 지정합니다. 확정할 번호가 없다는 뜻은 빈 `numbers` 배열입니다.
+
+  ```json
+  {
+    "SPOTIFY_TRACK_ID": { "numbers": ["75520"] }
+  }
+  ```
+
+설정을 변경한 뒤 **Run workflow**를 실행하세요. 좋아요 해제한 곡은 다음 성공한 갱신에서 현재 목록에서 제거됩니다. Spotify 로컬 파일·삭제된 곡처럼 조회할 수 없는 항목은 제외하고 건수를 표시합니다.
+
+## 개발·설정
+
+Python 표준 라이브러리와 브라우저 기본 기능만 사용합니다. 앱 실행용 외부 패키지 설치나 빌드는 없습니다.
+
+```sh
+python -m http.server 3000 --directory docs
+python -m unittest discover -s tests -p 'test_*.py' -v
+npm test
+```
+
+`config/settings.json`에서 저장소, Client ID, OAuth 주소, Spotify/TJ API 주소, 출력 파일, 별칭·수정 파일 경로와 요청 제한 시간을 바꿀 수 있습니다. 별도 설정은 `--config`, 출력은 `--output` 인수로 지정합니다. `docs/config.json`은 웹사이트의 저장소 링크·목록 JSON 주소·페이지 크기 설정입니다. 다른 저장소로 옮길 경우 이 두 파일과 README 링크를 함께 바꾸세요.
+
+주간 실행은 `.github/workflows/site.yml`의 `0 0 * * 5` (UTC)입니다. 브라우저에서 타이머·폴링·Heartbeat를 사용하지 않습니다. 실패한 API 요청은 기존 데이터를 덮어쓰지 않고 실행을 실패시킵니다. Spotify가 갱신 토큰을 교체하거나 인증을 해제하면 연결 스크립트를 다시 실행해야 합니다.
+
+과거 결과는 [데이터 커밋 기록](https://github.com/modforge2/spotify-tj/commits/main/docs/data/library.json)에서 확인합니다. 이 프로젝트는 Spotify 및 TJ미디어와 제휴하지 않은 개인 도구입니다.
