@@ -6,7 +6,7 @@ import unittest
 from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
-from sync import SyncError, access_token, build_library, clean_candidates, fetch_tracks, match_track, normalize, save_atomic
+from sync import SyncError, access_token, build_library, clean_candidates, fetch_tracks, match_track, normalize, save_atomic, search_title
 
 CONFIG = {'spotify_api_base': 'https://api.spotify.com/v1', 'spotify_token_url': 'https://accounts.spotify.com/api/token', 'karaoke_search_url': 'https://example.test/song/{title}/tj.json', 'request_timeout_seconds': 5}
 TRACK = {'id': 'bts-track', 'title': 'Dynamite', 'artists': ['BTS']}
@@ -103,6 +103,60 @@ class PaginationTests(unittest.TestCase):
 
 
 class SafetyTests(unittest.TestCase):
+    def test_slash_title_uses_substring_but_matches_full_title(self):
+        item = spotify_item(1)
+        item['track']['name'] = 'Dynamite / Live'
+        searched = []
+        def request(url, **kwargs):
+            if '/me/tracks?' in url:
+                return {'items': [item], 'total': 1, 'next': None}
+            searched.append(url)
+            self.assertNotIn('%2F', url)
+            return [
+                {'brand': 'tj', 'no': '12345', 'title': 'Dynamite', 'singer': 'Artist'},
+                {'brand': 'tj', 'no': '54321', 'title': 'Dynamite / Live', 'singer': 'Artist'},
+            ]
+        result = build_library(CONFIG, 'fake', {}, {}, request)
+        self.assertEqual(searched, ['https://example.test/song/Dynamite/tj.json'])
+        self.assertEqual(result['tracks'][0]['numbers'], ['54321'])
+        self.assertEqual(result['tracks'][0]['title'], 'Dynamite / Live')
+
+    def test_substring_search_does_not_match_another_version(self):
+        item = spotify_item(1)
+        item['track']['name'] = 'Dynamite / Live'
+        def request(url, **kwargs):
+            if '/me/tracks?' in url:
+                return {'items': [item], 'total': 1, 'next': None}
+            return [{'brand': 'tj', 'no': '12345', 'title': 'Dynamite', 'singer': 'Artist'}]
+        track = build_library(CONFIG, 'fake', {}, {}, request)['tracks'][0]
+        self.assertEqual(track['status'], 'review')
+        self.assertEqual(track['numbers'], [])
+
+    def test_route_sensitive_titles_do_not_use_empty_or_dot_segments(self):
+        for title in ['', ' / ', '.', '..', '../..']:
+            self.assertIsNone(search_title(title))
+        self.assertEqual(search_title('A/B-side'), 'B-side')
+        self.assertEqual(search_title('A%2fB-side'), 'B-side')
+        self.assertEqual(search_title('A\\B-side'), 'B-side')
+        self.assertEqual(search_title('밤편지'), '밤편지')
+
+    def test_unsearchable_title_never_requests_catalog_index(self):
+        item = spotify_item(1)
+        item['track']['name'] = '/'
+        def request(url, **kwargs):
+            self.assertIn('/me/tracks?', url)
+            return {'items': [item], 'total': 1, 'next': None}
+        track = build_library(CONFIG, 'fake', {}, {}, request)['tracks'][0]
+        self.assertEqual(track['status'], 'unmatched')
+
+    def test_upstream_failure_reports_track_context_and_remains_fatal(self):
+        def request(url, **kwargs):
+            if '/me/tracks?' in url:
+                return {'items': [spotify_item(1)], 'total': 1, 'next': None}
+            raise SyncError('HTTP 404')
+        with self.assertRaisesRegex(SyncError, r"곡 1/1.*Song 1.*HTTP 404"):
+            build_library(CONFIG, 'fake', {}, {}, request)
+
     def test_missing_credentials_never_requests(self):
         with self.assertRaises(SyncError):
             access_token(CONFIG, env={}, request=lambda *a, **k: self.fail('request made'))

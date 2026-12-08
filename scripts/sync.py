@@ -42,6 +42,14 @@ def equivalents(value, groups):
     return values
 
 
+def search_title(title):
+    # Manana decodes path segments before routing: even an encoded slash (%2F)
+    # produces HTTP 404. Search a literal substring, then match the original
+    # full title below. Never send empty/dot-only paths to the API index route.
+    parts = [part.strip() for part in re.split(r"[/\\]|%2f", title, flags=re.I)]
+    return max((part for part in parts if normalize(part)), key=lambda part: len(normalize(part)), default=None)
+
+
 def same_artist(artists, singer, aliases):
     # Full credit or delimited credit only: substring matching confuses e.g. IU/IU band.
     credits = [singer, *re.split(r"[,/&;]|\bfeat\.?\s*|[()]", singer, flags=re.I)]
@@ -149,10 +157,12 @@ def fetch_tracks(config, token, request=request_json):
     return tracks, skipped
 
 
-def build_library(config, token, aliases, overrides, request=request_json):
+def build_library(config, token, aliases, overrides, request=request_json, report=None):
     tracks, skipped = fetch_tracks(config, token, request)
+    if report:
+        report(f"Spotify 조회 완료: {len(tracks)}곡, 제외 {skipped}곡. TJ 번호 검색 시작.")
     cache = {}
-    for track in tracks:
+    for position, track in enumerate(tracks, 1):
         override = overrides.get(track["id"])
         if override is not None:
             candidates = []
@@ -162,13 +172,20 @@ def build_library(config, token, aliases, overrides, request=request_json):
                 if normalize(track["title"]) in {normalize(v) for v in group}:
                     queries.extend(group)
             candidates_by_number = {}
-            for query in dict.fromkeys(queries):
+            for query in dict.fromkeys(search_title(title) for title in queries):
+                if query is None:
+                    continue
                 if query not in cache:
                     url = config["karaoke_search_url"].format(title=quote(query, safe=""))
-                    cache[query] = clean_candidates(request(url, timeout=config["request_timeout_seconds"]))
+                    try:
+                        cache[query] = clean_candidates(request(url, timeout=config["request_timeout_seconds"]))
+                    except SyncError as exc:
+                        raise SyncError(f"TJ 검색 실패 (곡 {position}/{len(tracks)}, 제목 {track['title']!r}, 검색어 {query!r}): {exc}") from None
                 candidates_by_number.update({c["number"]: c for c in cache[query]})
             candidates = list(candidates_by_number.values())
         track.update(match_track(track, candidates, aliases, override))
+        if report and (position % 50 == 0 or position == len(tracks)):
+            report(f"TJ 검색 진행: {position}/{len(tracks)}곡")
     return {"schemaVersion": 1, "updatedAt": datetime.now(timezone.utc).isoformat(), "source": "spotify", "skipped": skipped, "tracks": tracks}
 
 
@@ -196,7 +213,7 @@ def main():
     base = args.config.resolve().parent.parent
     aliases = read_json(base / config["aliases"])
     overrides = read_json(base / config["overrides"])
-    library = build_library(config, access_token(config), aliases, overrides)
+    library = build_library(config, access_token(config), aliases, overrides, report=lambda message: print(message, flush=True))
     save_atomic(args.output or base / config["output"], library)
     print(f"Saved {len(library['tracks'])} tracks; matched {sum(t['status'] == 'matched' for t in library['tracks'])}; skipped {library['skipped']}.")
 
