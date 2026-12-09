@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-08T14:15:12.835861+00:00",
+  "updatedAt": "2026-12-09T02:55:56.780613+00:00",
   "source": "spotify",
   "skipped": 0,
   "tracks": [
@@ -12,21 +12,10 @@
       ],
       "addedAt": "2026-12-08T03:09:41Z",
       "url": "https://open.spotify.com/track/7xdtz99BPhOREmzX5BfxX9",
-      "status": "review",
+      "status": "unmatched",
       "numbers": [],
       "method": null,
-      "candidates": [
-        {
-          "number": "50944",
-          "title": "Irony",
-          "artist": "다크비(DKB)"
-        },
-        {
-          "number": "17155",
-          "title": "Irony",
-          "artist": "원더걸스"
-        }
-      ]
+      "candidates": []
     },
     {
       "id": "3GVNp2UgIp2TN3ra67cxdg",
@@ -168,16 +157,10 @@
       ],
       "addedAt": "2026-10-26T00:49:27Z",
       "url": "https://open.spotify.com/track/3AMWagMWe8qHpPhQUf43dN",
-      "status": "review",
+      "status": "unmatched",
       "numbers": [],
       "method": null,
-      "candidates": [
-        {
-          "number": "84971",
-          "title": "Howl",
-          "artist": "츄(Chuu)"
-        }
-      ]
+      "candidates": []
     },
     {
       "id": "0vaqZ9QxzfoyI1K4l3DbJm",
@@ -332,16 +315,10 @@
       ],
       "addedAt": "2026-08-05T02:22:06Z",
       "url": "https://open.spotify.com/track/1chmVQLbEPT5890S0X55pe",
-      "status": "review",
+      "status": "unmatched",
       "numbers": [],
       "method": null,
-      "candidates": [
-        {
-          "number": "86542",
-          "title": "Test Me",
-          "artist": "Xdinary Heroes"
-        }
-      ]
+      "candidates": []
     },
     {
       "id": "1rozSWFaumcSqLVFHd0nB5",
@@ -434,10 +411,18 @@
       ],
       "addedAt": "2026-06-27T08:54:00Z",
       "url": "https://open.spotify.com/track/1uHZMrbvOHTmMBDrnu4UBg",
-      "status": "unmatched",
-      "numbers": [],
-      "method": null,
-      "candidates": []
+      "status": "matched",
+      "numbers": [
+        "52441"
+      ],
+      "method": "normalized",
+      "candidates": [
+        {
+          "number": "52441",
+          "title": "Make Me Wonder(TVアニメ 'ダーウィン事変' OST)",
+          "artist": "Official髭男dism"
+        }
+      ]
     },
     {
       "id": "79HpsyVRxfW3qsJt0Pi3IJ",
@@ -554,9 +539,11 @@
       ],
       "addedAt": "2026-05-15T01:52:59Z",
       "url": "https://open.spotify.com/track/16KYSQiz43AaRW685v9JLN",
-      "status": "review",
-      "numbers": [],
-      "method": null,
+      "status": "matched",
+      "numbers": [
+        "90208"
+      ],
+      "method": "normalized",
       "candidates": [
         {
           "number": "90208",
@@ -626,9 +613,11 @@
       ],
       "addedAt": "2026-04-23T07:26:06Z",
       "url": "https://open.spotify.com/track/59h6J25QnnT8xshPTFLkpe",
-      "status": "review",
-      "numbers": [],
-      "method": null,
+      "status": "matched",
+      "numbers": [
+        "52666"
+      ],
+      "method": "normalized",
       "candidates": [
         {
           "number": "52666",
@@ -724,16 +713,10 @@
       ],
       "addedAt": "2026-03-31T03:06:05Z",
       "url": "https://open.spotify.com/track/7cQy74WB3BNs8dDSF5luMK",
-      "status": "review",
+      "status": "unmatched",
       "numbers": [],
       "method": null,
-      "candidates": [
-        {
-          "number": "34140",
-          "title": "Break It Down",
-          "artist": "W & Whale"
-        }
-      ]
+      "candidates": []
     },
     {
       "id": "29MHN4pjwkSSKsGowRETGW",
@@ -743,16 +726,10 @@
       ],
       "addedAt": "2026-03-20T07:36:26Z",
       "url": "https://open.spotify.com/track/29MHN4pjwkSSKsGowRETGW",
-      "status": "review",
+      "status": "unmatched",
       "numbers": [],
       "method": null,
-      "candidates": [
-        {
-          "number": "87977",
-          "title": "Episode",
-          "artist": "강다니엘"
-        }
-      ]
+      "candidates": []
     },
     {
       "id": "0M4O6UEu4F9SxImTsBuX9n",
@@ -825,21 +802,10 @@
       ],
       "addedAt": "2026-01-21T01:53:19Z",
       "url": "https://open.spotify.com/track/3o82XbL3cQ17i0fuzZ0EKZ",
-      "status": "review",
+      "status": "unmatched",
       "numbers": [],
       "method": null,
-      "candidates": [
-        {
-          "number": "80262",
-          "title": "Outsider",
-          "artist": "BTOB"
-        },
-        {
-          "number": "15597",
-          "title": "Outsider",
-          "artist": "리쌍"
-        }
-      ]
+      "candidates": []
     },
     {
       "id": "4Yd8sYg9O0504iyVnK6r1J",
@@ -1003,15 +969,12 @@
       ],
       "addedAt": "2025-10-06T08:12:14Z",
       "url": "https://open.spotify.com/track/5flerg6aEao2VayZezVlgu",
-      "status": "review",
-      "numbers": [],
-      "method": null,
+      "status": "matched",
+      "numbers": [
+        "74005"
+      ],
+      "method": "normalized",
       "candidates": [
-        {
-          "number": "45403",
-          "title": "Insane",
-          "artist": "에일리"
-        },
         {
           "number": "74005",
           "title": "INSANE(A Hazbin Hotel Song)",
@@ -1027,10 +990,18 @@
       ],
       "addedAt": "2025-09-21T15:55:01Z",
       "url": "https://open.spotify.com/track/59hVbgr8rfYkDbHfr8RcGI",
-      "status": "unmatched",
-      "numbers": [],
-      "method": null,
-      "candidates": []
+      "status": "matched",
+      "numbers": [
+        "52959"
+      ],
+      "method": "normalized",
+      "candidates": [
+        {
+          "number": "52959",
+          "title": "IRIS OUT('劇場版 チェンソーマン レゼ篇' OST)",
+          "artist": "米津玄師"
+        }
+      ]
     },
     {
       "id": "5klNADgwB1K5j2quV0SCDL",
@@ -1062,10 +1033,18 @@
       ],
       "addedAt": "2025-09-21T15:46:52Z",
       "url": "https://open.spotify.com/track/4oE7MyJhqSD3BaHRpNs8Nl",
-      "status": "unmatched",
-      "numbers": [],
-      "method": null,
-      "candidates": []
+      "status": "matched",
+      "numbers": [
+        "52972"
+      ],
+      "method": "normalized",
+      "candidates": [
+        {
+          "number": "52972",
+          "title": "JANE DOE('劇場版 チェンソーマン レゼ篇' OST)",
+          "artist": "米津玄師 & 宇多田ヒカル"
+        }
+      ]
     },
     {
       "id": "6LQMfHAZYxaX2AyRDnHp4K",
@@ -1148,66 +1127,10 @@
       ],
       "addedAt": "2025-07-21T05:18:30Z",
       "url": "https://open.spotify.com/track/5JTNhYqB0eG0ivgZcBviJ0",
-      "status": "review",
+      "status": "unmatched",
       "numbers": [],
       "method": null,
-      "candidates": [
-        {
-          "number": "77501",
-          "title": "Rose",
-          "artist": "D.O.(EXO)"
-        },
-        {
-          "number": "46871",
-          "title": "ROSE",
-          "artist": "ELO"
-        },
-        {
-          "number": "82620",
-          "title": "Rose",
-          "artist": "mimiirose"
-        },
-        {
-          "number": "48513",
-          "title": "Rose",
-          "artist": "라비(Feat.켄(빅스))"
-        },
-        {
-          "number": "81575",
-          "title": "Rose",
-          "artist": "미연((여자)아이들)"
-        },
-        {
-          "number": "10032",
-          "title": "Rose",
-          "artist": "민해경"
-        },
-        {
-          "number": "86384",
-          "title": "ROSE",
-          "artist": "슈퍼주니어-D&E"
-        },
-        {
-          "number": "75603",
-          "title": "ROSE",
-          "artist": "양홍원(Young B)(Feat.스키니브라운,HOMEBOY)"
-        },
-        {
-          "number": "36616",
-          "title": "Rose",
-          "artist": "이하이"
-        },
-        {
-          "number": "16815",
-          "title": "Rose",
-          "artist": "자자"
-        },
-        {
-          "number": "33012",
-          "title": "Rose",
-          "artist": "휘성(Feat.Double K)"
-        }
-      ]
+      "candidates": []
     },
     {
       "id": "5R5NMy7zc7QPCfdvy8dvCQ",
@@ -1242,20 +1165,12 @@
       ],
       "addedAt": "2025-07-16T12:05:37Z",
       "url": "https://open.spotify.com/track/1CPZ5BxNNd0n0nF4Orb9JS",
-      "status": "review",
-      "numbers": [],
-      "method": null,
+      "status": "matched",
+      "numbers": [
+        "88040"
+      ],
+      "method": "normalized",
       "candidates": [
-        {
-          "number": "43545",
-          "title": "Golden",
-          "artist": "키(KEY)"
-        },
-        {
-          "number": "97762",
-          "title": "Golden",
-          "artist": "후디(Feat.박재범)(Prod. By Slom)"
-        },
         {
           "number": "88040",
           "title": "Golden(KPop Demon Hunters OST)",
@@ -1372,75 +1287,12 @@
       ],
       "addedAt": "2025-06-22T00:49:30Z",
       "url": "https://open.spotify.com/track/1MfMbDnEzzKx2UR8VQURDl",
-      "status": "review",
-      "numbers": [],
-      "method": null,
+      "status": "matched",
+      "numbers": [
+        "68511"
+      ],
+      "method": "normalized",
       "candidates": [
-        {
-          "number": "32991",
-          "title": "U",
-          "artist": "4MEN"
-        },
-        {
-          "number": "83555",
-          "title": "U",
-          "artist": "iKON(아이콘)"
-        },
-        {
-          "number": "44649",
-          "title": "U",
-          "artist": "OSUN(권오선)"
-        },
-        {
-          "number": "43215",
-          "title": "U",
-          "artist": "Royal 44"
-        },
-        {
-          "number": "70983",
-          "title": "U",
-          "artist": "Sik-K,Lil Moshpit"
-        },
-        {
-          "number": "14831",
-          "title": "U",
-          "artist": "So-U"
-        },
-        {
-          "number": "81217",
-          "title": "U",
-          "artist": "TREASURE"
-        },
-        {
-          "number": "16083",
-          "title": "U",
-          "artist": "슈퍼주니어"
-        },
-        {
-          "number": "44240",
-          "title": "U",
-          "artist": "스트레이키즈(Feat.타블로)"
-        },
-        {
-          "number": "14042",
-          "title": "U",
-          "artist": "신화"
-        },
-        {
-          "number": "13425",
-          "title": "U",
-          "artist": "이지훈"
-        },
-        {
-          "number": "39067",
-          "title": "U",
-          "artist": "존박"
-        },
-        {
-          "number": "29118",
-          "title": "U",
-          "artist": "프라이머리(Feat.권진아,랩몬스터)"
-        },
         {
           "number": "68511",
           "title": "U(映画'竜とそばかすの姫' OST)",
@@ -1627,16 +1479,10 @@
       ],
       "addedAt": "2025-04-26T12:29:12Z",
       "url": "https://open.spotify.com/track/6pjEIAEvpZ9nl6Hjuyv3Mv",
-      "status": "review",
+      "status": "unmatched",
       "numbers": [],
       "method": null,
-      "candidates": [
-        {
-          "number": "31728",
-          "title": "Moonwalker",
-          "artist": "에픽하이"
-        }
-      ]
+      "candidates": []
     },
     {
       "id": "3J4b2mz1tIlOjug3qLKl2Y",
@@ -1674,10 +1520,18 @@
       ],
       "addedAt": "2025-04-14T08:35:29Z",
       "url": "https://open.spotify.com/track/1BMYkyKXS6UfnJteWN7nSD",
-      "status": "unmatched",
-      "numbers": [],
-      "method": null,
-      "candidates": []
+      "status": "matched",
+      "numbers": [
+        "25603"
+      ],
+      "method": "normalized",
+      "candidates": [
+        {
+          "number": "25603",
+          "title": "風になる(猫の恩返し OST)",
+          "artist": "つじあやの"
+        }
+      ]
     },
     {
       "id": "76hvF0g4kesH2vZbpyeNS0",
@@ -1827,9 +1681,11 @@
       ],
       "addedAt": "2025-04-06T23:56:32Z",
       "url": "https://open.spotify.com/track/6vMQPwSKJWc4q272mUPqeJ",
-      "status": "review",
-      "numbers": [],
-      "method": null,
+      "status": "matched",
+      "numbers": [
+        "68812"
+      ],
+      "method": "exact",
       "candidates": [
         {
           "number": "68812",
@@ -1906,9 +1762,11 @@
       ],
       "addedAt": "2025-03-10T05:22:53Z",
       "url": "https://open.spotify.com/track/1DDO97hEiFUB1WiWL9mDEI",
-      "status": "review",
-      "numbers": [],
-      "method": null,
+      "status": "matched",
+      "numbers": [
+        "68119"
+      ],
+      "method": "exact",
       "candidates": [
         {
           "number": "68119",
@@ -1961,15 +1819,12 @@
       ],
       "addedAt": "2025-02-28T08:33:37Z",
       "url": "https://open.spotify.com/track/630sXRhIcfwr2e4RdNtjKN",
-      "status": "review",
-      "numbers": [],
-      "method": null,
+      "status": "matched",
+      "numbers": [
+        "23165"
+      ],
+      "method": "normalized",
       "candidates": [
-        {
-          "number": "79655",
-          "title": "Rewrite the Stars",
-          "artist": "Michael Gerow"
-        },
         {
           "number": "23165",
           "title": "Rewrite The Stars(The Greatest Showman OST)",
@@ -2038,15 +1893,12 @@
       ],
       "addedAt": "2025-02-21T03:24:06Z",
       "url": "https://open.spotify.com/track/2cKovq3l6OJjhVVDbVKOsr",
-      "status": "review",
-      "numbers": [],
-      "method": null,
+      "status": "matched",
+      "numbers": [
+        "73808"
+      ],
+      "method": "normalized",
       "candidates": [
-        {
-          "number": "22642",
-          "title": "The Other Side",
-          "artist": "Jason Derulo"
-        },
         {
           "number": "73808",
           "title": "The Other Side(위대한쇼맨OST)",
@@ -2127,9 +1979,11 @@
       ],
       "addedAt": "2025-01-17T07:13:17Z",
       "url": "https://open.spotify.com/track/1nKxXvdSodwk3UbPnTReR6",
-      "status": "review",
-      "numbers": [],
-      "method": null,
+      "status": "matched",
+      "numbers": [
+        "52758"
+      ],
+      "method": "normalized",
       "candidates": [
         {
           "number": "52758",
@@ -2207,9 +2061,11 @@
       ],
       "addedAt": "2024-12-26T07:47:53Z",
       "url": "https://open.spotify.com/track/0V7RxFamMkLN6tXR7S2t1W",
-      "status": "review",
-      "numbers": [],
-      "method": null,
+      "status": "matched",
+      "numbers": [
+        "28728"
+      ],
+      "method": "exact",
       "candidates": [
         {
           "number": "28728",
@@ -2466,10 +2322,18 @@
       ],
       "addedAt": "2024-10-30T00:17:12Z",
       "url": "https://open.spotify.com/track/5o2rYExTsDD5Xj2WlBU3Ik",
-      "status": "unmatched",
-      "numbers": [],
-      "method": null,
-      "candidates": []
+      "status": "matched",
+      "numbers": [
+        "87490"
+      ],
+      "method": "normalized",
+      "candidates": [
+        {
+          "number": "87490",
+          "title": "Ruler Of My Heart(비비노스-에이스테OST)",
+          "artist": "BL8M,Rubyeye"
+        }
+      ]
     },
     {
       "id": "00h0HZKn0DA3jvY5IZw6XB",
@@ -2479,9 +2343,11 @@
       ],
       "addedAt": "2024-10-28T04:19:33Z",
       "url": "https://open.spotify.com/track/00h0HZKn0DA3jvY5IZw6XB",
-      "status": "review",
-      "numbers": [],
-      "method": null,
+      "status": "matched",
+      "numbers": [
+        "52882"
+      ],
+      "method": "exact",
       "candidates": [
         {
           "number": "52882",
@@ -2550,16 +2416,10 @@
       ],
       "addedAt": "2024-10-10T05:30:08Z",
       "url": "https://open.spotify.com/track/7iYdGuVLqb5bwOlgA6oKGs",
-      "status": "review",
+      "status": "unmatched",
       "numbers": [],
       "method": null,
-      "candidates": [
-        {
-          "number": "27906",
-          "title": "心做し",
-          "artist": "蝶々P(Feat.GUMI)"
-        }
-      ]
+      "candidates": []
     },
     {
       "id": "0UjUoZtNPTUV7aTBF742lf",
@@ -2618,15 +2478,12 @@
       ],
       "addedAt": "2024-09-24T00:10:21Z",
       "url": "https://open.spotify.com/track/2qEIVphvwMEkE35CXxdWAT",
-      "status": "review",
-      "numbers": [],
-      "method": null,
+      "status": "matched",
+      "numbers": [
+        "28754"
+      ],
+      "method": "normalized",
       "candidates": [
-        {
-          "number": "21249",
-          "title": "Deal with the devil",
-          "artist": "Judas Priest"
-        },
         {
           "number": "28754",
           "title": "Deal with the devil(賭ケグルイ OP)",
@@ -2918,16 +2775,10 @@
       ],
       "addedAt": "2024-07-15T10:40:14Z",
       "url": "https://open.spotify.com/track/0Hgj2emIgVFAAFpqKr81E2",
-      "status": "review",
+      "status": "unmatched",
       "numbers": [],
       "method": null,
-      "candidates": [
-        {
-          "number": "43505",
-          "title": "UNO",
-          "artist": "MADEIN(메이딘)"
-        }
-      ]
+      "candidates": []
     },
     {
       "id": "2SL6pRmKNyug2DqhoVjVXq",
@@ -2937,9 +2788,11 @@
       ],
       "addedAt": "2024-07-14T23:51:06Z",
       "url": "https://open.spotify.com/track/2SL6pRmKNyug2DqhoVjVXq",
-      "status": "review",
-      "numbers": [],
-      "method": null,
+      "status": "matched",
+      "numbers": [
+        "52776"
+      ],
+      "method": "exact",
       "candidates": [
         {
           "number": "52776",
@@ -3037,36 +2890,6 @@
       "method": null,
       "candidates": [
         {
-          "number": "48793",
-          "title": "Wake Me Up",
-          "artist": "B.A.P"
-        },
-        {
-          "number": "28849",
-          "title": "Wake Me Up",
-          "artist": "Twice"
-        },
-        {
-          "number": "87672",
-          "title": "Wake me up",
-          "artist": "그리오(GRIO)(Feat.JAEHA,JEMINN,용용(YongYong))"
-        },
-        {
-          "number": "96316",
-          "title": "WAKE ME UP",
-          "artist": "태양"
-        },
-        {
-          "number": "91727",
-          "title": "Wake Me Up",
-          "artist": "호피폴라"
-        },
-        {
-          "number": "96666",
-          "title": "Wake Me Up",
-          "artist": "후이(펜타곤)(With 조우찬)"
-        },
-        {
           "number": "22581",
           "title": "Wake Me Up(Radio Edit)",
           "artist": "Avicii"
@@ -3102,9 +2925,11 @@
       ],
       "addedAt": "2024-07-01T23:39:33Z",
       "url": "https://open.spotify.com/track/7ebceNRVeFRFpd4qLENYpO",
-      "status": "review",
-      "numbers": [],
-      "method": null,
+      "status": "matched",
+      "numbers": [
+        "27663"
+      ],
+      "method": "normalized",
       "candidates": [
         {
           "number": "27663",
@@ -3134,9 +2959,11 @@
       ],
       "addedAt": "2024-06-20T11:09:01Z",
       "url": "https://open.spotify.com/track/096KHkONhQm4MQNH35mU22",
-      "status": "review",
-      "numbers": [],
-      "method": null,
+      "status": "matched",
+      "numbers": [
+        "52767"
+      ],
+      "method": "exact",
       "candidates": [
         {
           "number": "52767",
@@ -3250,21 +3077,10 @@
       ],
       "addedAt": "2024-05-27T11:38:30Z",
       "url": "https://open.spotify.com/track/6Ihdn6wW2UBhfTKWbP29KA",
-      "status": "review",
+      "status": "unmatched",
       "numbers": [],
       "method": null,
-      "candidates": [
-        {
-          "number": "89040",
-          "title": "FIESTA",
-          "artist": "아이즈원"
-        },
-        {
-          "number": "50754",
-          "title": "Fiesta",
-          "artist": "에스쿱스X민규(세븐틴)"
-        }
-      ]
+      "candidates": []
     },
     {
       "id": "2fQWQTGGhebE2v2xaIOETW",
@@ -3373,16 +3189,10 @@
       ],
       "addedAt": "2024-05-18T11:48:12Z",
       "url": "https://open.spotify.com/track/2qNZVh3UaYbIq98o2dqfNs",
-      "status": "review",
+      "status": "unmatched",
       "numbers": [],
       "method": null,
-      "candidates": [
-        {
-          "number": "46082",
-          "title": "The Time Goes On",
-          "artist": "비와이"
-        }
-      ]
+      "candidates": []
     },
     {
       "id": "3T03rPwlL8NVk1yIaxeD8U",
@@ -3482,9 +3292,11 @@
       ],
       "addedAt": "2024-03-26T17:54:09Z",
       "url": "https://open.spotify.com/track/0ShUHmWaz48KgyjaOG7Tpv",
-      "status": "review",
-      "numbers": [],
-      "method": null,
+      "status": "matched",
+      "numbers": [
+        "52998"
+      ],
+      "method": "exact",
       "candidates": [
         {
           "number": "52998",
@@ -3556,9 +3368,11 @@
       ],
       "addedAt": "2024-03-04T06:41:09Z",
       "url": "https://open.spotify.com/track/0kdqcbwei4MDWFEX5f33yG",
-      "status": "review",
-      "numbers": [],
-      "method": null,
+      "status": "matched",
+      "numbers": [
+        "68950"
+      ],
+      "method": "normalized",
       "candidates": [
         {
           "number": "68950",
@@ -3722,9 +3536,11 @@
       ],
       "addedAt": "2023-12-20T23:46:26Z",
       "url": "https://open.spotify.com/track/4AElkruOc9gECdltSuV3JN",
-      "status": "review",
-      "numbers": [],
-      "method": null,
+      "status": "matched",
+      "numbers": [
+        "68614"
+      ],
+      "method": "normalized",
       "candidates": [
         {
           "number": "68614",
@@ -3853,9 +3669,11 @@
       ],
       "addedAt": "2023-10-03T06:53:27Z",
       "url": "https://open.spotify.com/track/2Dzzhb1oV5ckgOjWZLraIB",
-      "status": "review",
-      "numbers": [],
-      "method": null,
+      "status": "matched",
+      "numbers": [
+        "68698"
+      ],
+      "method": "exact",
       "candidates": [
         {
           "number": "68698",
@@ -3893,10 +3711,18 @@
       ],
       "addedAt": "2023-09-30T17:36:33Z",
       "url": "https://open.spotify.com/track/6x7SB38tuekpu4xpH9OIPY",
-      "status": "unmatched",
-      "numbers": [],
-      "method": null,
-      "candidates": []
+      "status": "matched",
+      "numbers": [
+        "68840"
+      ],
+      "method": "normalized",
+      "candidates": [
+        {
+          "number": "68840",
+          "title": "地球儀 - Spinning Globe(映画 '君たちはどう生きるか' OST)",
+          "artist": "米津玄師"
+        }
+      ]
     },
     {
       "id": "4k2GMy34pt5rQT9aVEzEwq",
@@ -3919,31 +3745,10 @@
       ],
       "addedAt": "2023-09-27T08:16:39Z",
       "url": "https://open.spotify.com/track/1rDgAHDX95RmylxjgVW9tN",
-      "status": "review",
+      "status": "unmatched",
       "numbers": [],
       "method": null,
-      "candidates": [
-        {
-          "number": "54963",
-          "title": "Show",
-          "artist": "(여자)아이들"
-        },
-        {
-          "number": "15085",
-          "title": "Show",
-          "artist": "김장훈"
-        },
-        {
-          "number": "19027",
-          "title": "Show",
-          "artist": "싸이"
-        },
-        {
-          "number": "16147",
-          "title": "Show",
-          "artist": "클릭비"
-        }
-      ]
+      "candidates": []
     },
     {
       "id": "5mEqD00bdFcsiVd0MfvEeF",
@@ -3966,9 +3771,11 @@
       ],
       "addedAt": "2023-09-23T03:46:03Z",
       "url": "https://open.spotify.com/track/172fMG26G2OoEzzg0wn26r",
-      "status": "review",
-      "numbers": [],
-      "method": null,
+      "status": "matched",
+      "numbers": [
+        "68031"
+      ],
+      "method": "normalized",
       "candidates": [
         {
           "number": "68031",
@@ -3985,9 +3792,11 @@
       ],
       "addedAt": "2023-09-23T03:46:00Z",
       "url": "https://open.spotify.com/track/6ZiEWet0uFRwWBCEKCQ8rY",
-      "status": "review",
-      "numbers": [],
-      "method": null,
+      "status": "matched",
+      "numbers": [
+        "68561"
+      ],
+      "method": "normalized",
       "candidates": [
         {
           "number": "68561",
@@ -4004,9 +3813,11 @@
       ],
       "addedAt": "2023-09-23T03:45:58Z",
       "url": "https://open.spotify.com/track/0GWNtMohuYUEHVZ40tcnHF",
-      "status": "review",
-      "numbers": [],
-      "method": null,
+      "status": "matched",
+      "numbers": [
+        "68876"
+      ],
+      "method": "normalized",
       "candidates": [
         {
           "number": "68876",
@@ -4050,21 +3861,10 @@
       ],
       "addedAt": "2023-09-16T01:51:49Z",
       "url": "https://open.spotify.com/track/6q4L77QLqOzilFDrLCWc5a",
-      "status": "review",
+      "status": "unmatched",
       "numbers": [],
       "method": null,
-      "candidates": [
-        {
-          "number": "71564",
-          "title": "Unbelievable",
-          "artist": "H1-KEY(하이키)"
-        },
-        {
-          "number": "33800",
-          "title": "Unbelievable",
-          "artist": "김진호,미지"
-        }
-      ]
+      "candidates": []
     },
     {
       "id": "5pOkBPwiJmEsaubkCyAsne",
@@ -4139,21 +3939,10 @@
       ],
       "addedAt": "2023-08-30T01:52:40Z",
       "url": "https://open.spotify.com/track/1QkEUbGSlp70DYNFcxcxYI",
-      "status": "review",
+      "status": "unmatched",
       "numbers": [],
       "method": null,
-      "candidates": [
-        {
-          "number": "85957",
-          "title": "VEIL",
-          "artist": "림킴(김예림)"
-        },
-        {
-          "number": "50612",
-          "title": "Veil",
-          "artist": "태민(TAEMIN)"
-        }
-      ]
+      "candidates": []
     },
     {
       "id": "360Fuu6OGaaDrbUFcDZZHD",
@@ -4285,16 +4074,10 @@
       ],
       "addedAt": "2023-08-02T02:43:28Z",
       "url": "https://open.spotify.com/track/6MzEXh13iE5RV4mmL1jcq6",
-      "status": "review",
+      "status": "unmatched",
       "numbers": [],
       "method": null,
-      "candidates": [
-        {
-          "number": "27984",
-          "title": "アスノヨゾラ哨戒班",
-          "artist": "Orangestar(Feat.IA)"
-        }
-      ]
+      "candidates": []
     },
     {
       "id": "0FOVGBW0RpVRuDuUuN4ZVw",
@@ -4354,9 +4137,11 @@
       ],
       "addedAt": "2023-07-24T15:34:35Z",
       "url": "https://open.spotify.com/track/6CMjaUiyl7WLPop2AoLbn6",
-      "status": "review",
-      "numbers": [],
-      "method": null,
+      "status": "matched",
+      "numbers": [
+        "68747"
+      ],
+      "method": "normalized",
       "candidates": [
         {
           "number": "68747",
@@ -4407,16 +4192,10 @@
       ],
       "addedAt": "2023-07-18T23:08:13Z",
       "url": "https://open.spotify.com/track/3SKdGlG5mkaRFOqvaGbLSl",
-      "status": "review",
+      "status": "unmatched",
       "numbers": [],
       "method": null,
-      "candidates": [
-        {
-          "number": "82768",
-          "title": "comedy",
-          "artist": "시온"
-        }
-      ]
+      "candidates": []
     },
     {
       "id": "0uStqRIghSbL1yXLERQMsw",
@@ -4540,9 +4319,11 @@
       ],
       "addedAt": "2023-07-04T09:17:30Z",
       "url": "https://open.spotify.com/track/278JqkBGkjDovOYAwE8TW7",
-      "status": "review",
-      "numbers": [],
-      "method": null,
+      "status": "matched",
+      "numbers": [
+        "52994"
+      ],
+      "method": "exact",
       "candidates": [
         {
           "number": "52994",
@@ -4601,9 +4382,11 @@
       ],
       "addedAt": "2023-06-28T04:43:48Z",
       "url": "https://open.spotify.com/track/7mykoq6R3BArsSpNDjFQTm",
-      "status": "review",
-      "numbers": [],
-      "method": null,
+      "status": "matched",
+      "numbers": [
+        "79185"
+      ],
+      "method": "normalized",
       "candidates": [
         {
           "number": "79185",
@@ -4711,16 +4494,10 @@
       ],
       "addedAt": "2023-06-18T06:54:15Z",
       "url": "https://open.spotify.com/track/3KvRIvP9kzP2JTljShpSJu",
-      "status": "review",
+      "status": "unmatched",
       "numbers": [],
       "method": null,
-      "candidates": [
-        {
-          "number": "50980",
-          "title": "Finale.",
-          "artist": "하성운"
-        }
-      ]
+      "candidates": []
     },
     {
       "id": "08PlmXv3t2VaWNah9Y97vS",
@@ -4730,21 +4507,10 @@
       ],
       "addedAt": "2023-06-17T12:40:57Z",
       "url": "https://open.spotify.com/track/08PlmXv3t2VaWNah9Y97vS",
-      "status": "review",
+      "status": "unmatched",
       "numbers": [],
       "method": null,
-      "candidates": [
-        {
-          "number": "35697",
-          "title": "청소",
-          "artist": "가비엔제이,포스트맨"
-        },
-        {
-          "number": "16202",
-          "title": "청소",
-          "artist": "더 레이"
-        }
-      ]
+      "candidates": []
     },
     {
       "id": "0rqCoWrvQaEqa0yMLzweSD",
@@ -4794,10 +4560,18 @@
       ],
       "addedAt": "2023-06-16T04:58:46Z",
       "url": "https://open.spotify.com/track/7xwmx6snj1GphKH9ihzo8e",
-      "status": "unmatched",
-      "numbers": [],
-      "method": null,
-      "candidates": []
+      "status": "matched",
+      "numbers": [
+        "52492"
+      ],
+      "method": "normalized",
+      "candidates": [
+        {
+          "number": "52492",
+          "title": "花一匁(YouTubeプレミアム CM)",
+          "artist": "ずっと真夜中でいいのに。"
+        }
+      ]
     },
     {
       "id": "7zUgvDcQgn1TPEQHOsQo6y",
@@ -4828,9 +4602,11 @@
       ],
       "addedAt": "2023-05-13T08:24:49Z",
       "url": "https://open.spotify.com/track/0N8Xztr4pBHJ7V0moJWhbO",
-      "status": "review",
-      "numbers": [],
-      "method": null,
+      "status": "matched",
+      "numbers": [
+        "28907"
+      ],
+      "method": "exact",
       "candidates": [
         {
           "number": "28907",
@@ -4899,9 +4675,11 @@
       ],
       "addedAt": "2023-05-13T07:31:24Z",
       "url": "https://open.spotify.com/track/57MvUwzIzRJ0r21rnNU1s1",
-      "status": "review",
-      "numbers": [],
-      "method": null,
+      "status": "matched",
+      "numbers": [
+        "52455"
+      ],
+      "method": "normalized",
       "candidates": [
         {
           "number": "52455",
@@ -4996,9 +4774,11 @@
       ],
       "addedAt": "2023-05-09T08:51:07Z",
       "url": "https://open.spotify.com/track/3NPANT9D9RUmidmxsoxfnb",
-      "status": "review",
-      "numbers": [],
-      "method": null,
+      "status": "matched",
+      "numbers": [
+        "68005"
+      ],
+      "method": "exact",
       "candidates": [
         {
           "number": "68005",
@@ -5062,9 +4842,11 @@
       ],
       "addedAt": "2023-04-14T18:39:33Z",
       "url": "https://open.spotify.com/track/7ovUcF5uHTBRzUpB6ZOmvt",
-      "status": "review",
-      "numbers": [],
-      "method": null,
+      "status": "matched",
+      "numbers": [
+        "68781"
+      ],
+      "method": "normalized",
       "candidates": [
         {
           "number": "68781",
@@ -5102,21 +4884,10 @@
       ],
       "addedAt": "2023-04-11T09:17:08Z",
       "url": "https://open.spotify.com/track/6JqJD9Iiec4VyaGdtsBb0S",
-      "status": "review",
+      "status": "unmatched",
       "numbers": [],
       "method": null,
-      "candidates": [
-        {
-          "number": "20589",
-          "title": "Time after time",
-          "artist": "Cyndi Lauper"
-        },
-        {
-          "number": "74049",
-          "title": "Time After Time",
-          "artist": "EJAE"
-        }
-      ]
+      "candidates": []
     },
     {
       "id": "1FBdX6uTlbunrv0bu3tFnF",
@@ -5169,16 +4940,10 @@
       ],
       "addedAt": "2023-04-10T05:25:46Z",
       "url": "https://open.spotify.com/track/0DRw3BQkQPm6R7nGhWXimz",
-      "status": "review",
+      "status": "unmatched",
       "numbers": [],
       "method": null,
-      "candidates": [
-        {
-          "number": "39877",
-          "title": "Lost Memory",
-          "artist": "보이프렌드"
-        }
-      ]
+      "candidates": []
     },
     {
       "id": "5TljUbh99FhqjMn95ZKYro",
@@ -5268,10 +5033,18 @@
       ],
       "addedAt": "2023-03-27T23:21:52Z",
       "url": "https://open.spotify.com/track/4zrKPIygugUDKGFEjVwpSB",
-      "status": "unmatched",
-      "numbers": [],
-      "method": null,
-      "candidates": []
+      "status": "matched",
+      "numbers": [
+        "68720"
+      ],
+      "method": "normalized",
+      "candidates": [
+        {
+          "number": "68720",
+          "title": "Subtitle(ドラマ 'Silent' 主題歌)",
+          "artist": "Official髭男dism"
+        }
+      ]
     },
     {
       "id": "3BQHpFgAp4l80e1XslIjNI",
@@ -5307,21 +5080,10 @@
       ],
       "addedAt": "2023-03-24T10:11:00Z",
       "url": "https://open.spotify.com/track/1jKeX1vqO02gCogrnj3THz",
-      "status": "review",
+      "status": "unmatched",
       "numbers": [],
       "method": null,
-      "candidates": [
-        {
-          "number": "98358",
-          "title": "Vacation",
-          "artist": "개코(Feat.쏠)"
-        },
-        {
-          "number": "98217",
-          "title": "Vacation",
-          "artist": "여자친구"
-        }
-      ]
+      "candidates": []
     },
     {
       "id": "2iGE15tDX1YR1uegNyxaB3",
@@ -5331,51 +5093,10 @@
       ],
       "addedAt": "2023-03-23T10:26:20Z",
       "url": "https://open.spotify.com/track/2iGE15tDX1YR1uegNyxaB3",
-      "status": "review",
+      "status": "unmatched",
       "numbers": [],
       "method": null,
-      "candidates": [
-        {
-          "number": "25309",
-          "title": "wish",
-          "artist": "Luna Sea"
-        },
-        {
-          "number": "26109",
-          "title": "WISH",
-          "artist": "嵐"
-        },
-        {
-          "number": "19392",
-          "title": "Wish",
-          "artist": "문희준"
-        },
-        {
-          "number": "11033",
-          "title": "Wish",
-          "artist": "박혜경"
-        },
-        {
-          "number": "52236",
-          "title": "Wish",
-          "artist": "오월오일(五月五日)"
-        },
-        {
-          "number": "51481",
-          "title": "Wish",
-          "artist": "원필(데이식스)"
-        },
-        {
-          "number": "53951",
-          "title": "Wish",
-          "artist": "잔나비"
-        },
-        {
-          "number": "98715",
-          "title": "Wish",
-          "artist": "포르테 디 콰트로"
-        }
-      ]
+      "candidates": []
     },
     {
       "id": "3TJVugjg8TmJi9EfVg2WHg",
@@ -5385,16 +5106,10 @@
       ],
       "addedAt": "2023-03-23T10:15:30Z",
       "url": "https://open.spotify.com/track/3TJVugjg8TmJi9EfVg2WHg",
-      "status": "review",
+      "status": "unmatched",
       "numbers": [],
       "method": null,
-      "candidates": [
-        {
-          "number": "35556",
-          "title": "KOREA",
-          "artist": "싸이"
-        }
-      ]
+      "candidates": []
     },
     {
       "id": "0sYuhKQqpr1cnq6H8NJs0J",
@@ -5545,15 +5260,12 @@
       ],
       "addedAt": "2023-02-23T01:58:21Z",
       "url": "https://open.spotify.com/track/4kPlQKwtPrnqLgrmmKFSlA",
-      "status": "review",
-      "numbers": [],
-      "method": null,
+      "status": "matched",
+      "numbers": [
+        "68333"
+      ],
+      "method": "exact",
       "candidates": [
-        {
-          "number": "68904",
-          "title": "ドライフラワー",
-          "artist": "Ado"
-        },
         {
           "number": "68333",
           "title": "ドライフラワー",
@@ -5569,9 +5281,11 @@
       ],
       "addedAt": "2023-02-23T01:58:21Z",
       "url": "https://open.spotify.com/track/19mjCzLuMHZ0Tyn3eI85bo",
-      "status": "review",
-      "numbers": [],
-      "method": null,
+      "status": "matched",
+      "numbers": [
+        "52485"
+      ],
+      "method": "exact",
       "candidates": [
         {
           "number": "52485",
@@ -5588,10 +5302,18 @@
       ],
       "addedAt": "2023-02-23T01:58:19Z",
       "url": "https://open.spotify.com/track/4JK1kDUdH9RTBQrrSO1QfR",
-      "status": "unmatched",
-      "numbers": [],
-      "method": null,
-      "candidates": []
+      "status": "matched",
+      "numbers": [
+        "68553"
+      ],
+      "method": "normalized",
+      "candidates": [
+        {
+          "number": "68553",
+          "title": "ベテルギウス(ドラマ'SUPER RICH' OST)",
+          "artist": "優里"
+        }
+      ]
     },
     {
       "id": "7KExqPOvjFzAI4d49mQxt9",
@@ -5601,9 +5323,11 @@
       ],
       "addedAt": "2023-02-23T01:58:18Z",
       "url": "https://open.spotify.com/track/7KExqPOvjFzAI4d49mQxt9",
-      "status": "review",
-      "numbers": [],
-      "method": null,
+      "status": "matched",
+      "numbers": [
+        "52860"
+      ],
+      "method": "exact",
       "candidates": [
         {
           "number": "52860",
@@ -5620,9 +5344,11 @@
       ],
       "addedAt": "2023-02-22T09:14:21Z",
       "url": "https://open.spotify.com/track/3eg3igrhEhzk8bqqRz6XCt",
-      "status": "review",
-      "numbers": [],
-      "method": null,
+      "status": "matched",
+      "numbers": [
+        "52773"
+      ],
+      "method": "exact",
       "candidates": [
         {
           "number": "52773",
@@ -5639,9 +5365,11 @@
       ],
       "addedAt": "2023-02-21T07:04:57Z",
       "url": "https://open.spotify.com/track/52hQcHZh1RwZ8fX9BOwtZa",
-      "status": "review",
-      "numbers": [],
-      "method": null,
+      "status": "matched",
+      "numbers": [
+        "28596"
+      ],
+      "method": "exact",
       "candidates": [
         {
           "number": "28596",
@@ -5684,9 +5412,11 @@
       ],
       "addedAt": "2023-02-19T08:36:05Z",
       "url": "https://open.spotify.com/track/57sHjK1jsZmnMUMMmHFMOf",
-      "status": "review",
-      "numbers": [],
-      "method": null,
+      "status": "matched",
+      "numbers": [
+        "68119"
+      ],
+      "method": "exact",
       "candidates": [
         {
           "number": "68119",
@@ -5783,21 +5513,10 @@
       ],
       "addedAt": "2023-02-03T02:14:09Z",
       "url": "https://open.spotify.com/track/3mkRGh8v7AOH31yQ38SVdt",
-      "status": "review",
+      "status": "unmatched",
       "numbers": [],
       "method": null,
-      "candidates": [
-        {
-          "number": "68975",
-          "title": "ダーリン",
-          "artist": "MARETU"
-        },
-        {
-          "number": "52793",
-          "title": "ダーリン",
-          "artist": "Mrs. GREEN APPLE"
-        }
-      ]
+      "candidates": []
     },
     {
       "id": "7tOsgOjrzBVQqyaMDBlZV8",
@@ -6070,21 +5789,10 @@
       ],
       "addedAt": "2023-01-03T15:14:43Z",
       "url": "https://open.spotify.com/track/316BhPQ7kG9yPqZeLPTanl",
-      "status": "review",
+      "status": "unmatched",
       "numbers": [],
       "method": null,
-      "candidates": [
-        {
-          "number": "80262",
-          "title": "Outsider",
-          "artist": "BTOB"
-        },
-        {
-          "number": "15597",
-          "title": "Outsider",
-          "artist": "리쌍"
-        }
-      ]
+      "candidates": []
     },
     {
       "id": "3WYm700WnvMa2Aedxgv56p",
@@ -6107,16 +5815,10 @@
       ],
       "addedAt": "2023-01-02T06:58:11Z",
       "url": "https://open.spotify.com/track/5SuOikwiRyPMVoIQDJUgSV",
-      "status": "review",
+      "status": "unmatched",
       "numbers": [],
       "method": null,
-      "candidates": [
-        {
-          "number": "82768",
-          "title": "comedy",
-          "artist": "시온"
-        }
-      ]
+      "candidates": []
     },
     {
       "id": "72S5Wlwsb3CUQWuF3M1veT",
@@ -6142,20 +5844,12 @@
       ],
       "addedAt": "2023-01-01T23:42:38Z",
       "url": "https://open.spotify.com/track/69Sy7207dnixZ6w7RSV9Kb",
-      "status": "review",
-      "numbers": [],
-      "method": null,
+      "status": "matched",
+      "numbers": [
+        "79343"
+      ],
+      "method": "normalized",
       "candidates": [
-        {
-          "number": "23322",
-          "title": "Rise",
-          "artist": "Jonas Blue(Feat. Jack & Jack)"
-        },
-        {
-          "number": "51214",
-          "title": "Rise",
-          "artist": "듀스"
-        },
         {
           "number": "79343",
           "title": "RISE(Worlds 2018 - League of Legends)",
@@ -6251,9 +5945,11 @@
       ],
       "addedAt": "2022-12-27T11:53:06Z",
       "url": "https://open.spotify.com/track/1wPOJ0SBOqbrs8Zw7wte88",
-      "status": "review",
-      "numbers": [],
-      "method": null,
+      "status": "matched",
+      "numbers": [
+        "68776"
+      ],
+      "method": "normalized",
       "candidates": [
         {
           "number": "68776",
@@ -6444,46 +6140,10 @@
       ],
       "addedAt": "2022-12-26T13:54:36Z",
       "url": "https://open.spotify.com/track/6ram0T20BHTnZjFsZkazUp",
-      "status": "review",
+      "status": "unmatched",
       "numbers": [],
       "method": null,
-      "candidates": [
-        {
-          "number": "79057",
-          "title": "Karma",
-          "artist": "AJR"
-        },
-        {
-          "number": "21209",
-          "title": "Karma",
-          "artist": "Alicia Keys"
-        },
-        {
-          "number": "21225",
-          "title": "Karma",
-          "artist": "Jessica Andrews"
-        },
-        {
-          "number": "20915",
-          "title": "Karma",
-          "artist": "Kamelot"
-        },
-        {
-          "number": "74122",
-          "title": "Karma",
-          "artist": "Taylor Swift"
-        },
-        {
-          "number": "77819",
-          "title": "Karma",
-          "artist": "블랙스완"
-        },
-        {
-          "number": "14382",
-          "title": "KARMA",
-          "artist": "이승환"
-        }
-      ]
+      "candidates": []
     },
     {
       "id": "5sjuI0qS4MNHHDwJRIMcIQ",
@@ -6519,9 +6179,11 @@
       ],
       "addedAt": "2022-12-24T23:25:33Z",
       "url": "https://open.spotify.com/track/1iNhNmEwrd2TP4XrV7pQBI",
-      "status": "review",
-      "numbers": [],
-      "method": null,
+      "status": "matched",
+      "numbers": [
+        "68748"
+      ],
+      "method": "normalized",
       "candidates": [
         {
           "number": "68748",
@@ -6538,9 +6200,11 @@
       ],
       "addedAt": "2022-12-24T23:25:27Z",
       "url": "https://open.spotify.com/track/2Ifn0MXm7x9ddBQPUabV9a",
-      "status": "review",
-      "numbers": [],
-      "method": null,
+      "status": "matched",
+      "numbers": [
+        "68731"
+      ],
+      "method": "normalized",
       "candidates": [
         {
           "number": "68731",
@@ -6557,9 +6221,11 @@
       ],
       "addedAt": "2022-12-24T23:25:26Z",
       "url": "https://open.spotify.com/track/1ofAXq6xfHjn6ZUxdsY3YW",
-      "status": "review",
-      "numbers": [],
-      "method": null,
+      "status": "matched",
+      "numbers": [
+        "68713"
+      ],
+      "method": "normalized",
       "candidates": [
         {
           "number": "68713",
@@ -6576,9 +6242,11 @@
       ],
       "addedAt": "2022-12-24T23:25:23Z",
       "url": "https://open.spotify.com/track/1rgncjmlpHMP3DBhpagyVb",
-      "status": "review",
-      "numbers": [],
-      "method": null,
+      "status": "matched",
+      "numbers": [
+        "68697"
+      ],
+      "method": "normalized",
       "candidates": [
         {
           "number": "68697",
@@ -6595,9 +6263,11 @@
       ],
       "addedAt": "2022-12-24T23:25:21Z",
       "url": "https://open.spotify.com/track/60nwK1iMgnFCznF6FiNfts",
-      "status": "review",
-      "numbers": [],
-      "method": null,
+      "status": "matched",
+      "numbers": [
+        "68706"
+      ],
+      "method": "normalized",
       "candidates": [
         {
           "number": "68706",
@@ -6628,36 +6298,10 @@
       ],
       "addedAt": "2022-12-22T07:07:35Z",
       "url": "https://open.spotify.com/track/5g3nNwsutrByN8u02Pnr4d",
-      "status": "review",
+      "status": "unmatched",
       "numbers": [],
       "method": null,
-      "candidates": [
-        {
-          "number": "20229",
-          "title": "Mayday",
-          "artist": "Crimson Glory"
-        },
-        {
-          "number": "89544",
-          "title": "Mayday",
-          "artist": "VICTON(빅톤)"
-        },
-        {
-          "number": "35677",
-          "title": "Mayday",
-          "artist": "마리오(Feat.김창렬)"
-        },
-        {
-          "number": "43589",
-          "title": "Mayday",
-          "artist": "박재범(Feat.Ty Dolla $ign)"
-        },
-        {
-          "number": "49676",
-          "title": "Mayday",
-          "artist": "에이프릴"
-        }
-      ]
+      "candidates": []
     },
     {
       "id": "3kEpzRzb0aogT6t7oKdVZG",
@@ -6732,16 +6376,10 @@
       ],
       "addedAt": "2022-12-18T23:25:49Z",
       "url": "https://open.spotify.com/track/6z1kLsntE7FuzKZHZWrXYN",
-      "status": "review",
+      "status": "unmatched",
       "numbers": [],
       "method": null,
-      "candidates": [
-        {
-          "number": "97042",
-          "title": "Instagram",
-          "artist": "딘"
-        }
-      ]
+      "candidates": []
     },
     {
       "id": "47CcHKISaUPsK4QkO9ERFc",
@@ -6804,10 +6442,18 @@
       ],
       "addedAt": "2022-12-15T04:10:04Z",
       "url": "https://open.spotify.com/track/5GXYKnnzBlHvrzBQ5WoxME",
-      "status": "unmatched",
-      "numbers": [],
-      "method": null,
-      "candidates": []
+      "status": "matched",
+      "numbers": [
+        "68868"
+      ],
+      "method": "normalized",
+      "candidates": [
+        {
+          "number": "68868",
+          "title": "逆光(映画 'ONE PIECE FILM RED' OST)",
+          "artist": "Ado"
+        }
+      ]
     },
     {
       "id": "3uA8SjMyDtwtt0jLPMQbVD",
@@ -6844,16 +6490,10 @@
       ],
       "addedAt": "2022-12-13T06:12:41Z",
       "url": "https://open.spotify.com/track/6q6zvRdNto1wYfK7pCMl6t",
-      "status": "review",
+      "status": "unmatched",
       "numbers": [],
       "method": null,
-      "candidates": [
-        {
-          "number": "28962",
-          "title": "たばこ",
-          "artist": "コレサワ"
-        }
-      ]
+      "candidates": []
     },
     {
       "id": "3jleFTvoRK7hLbN8QQyRAL",
@@ -6902,20 +6542,12 @@
       ],
       "addedAt": "2022-12-13T06:11:49Z",
       "url": "https://open.spotify.com/track/7j5Lqe0oIBbwwNroLRmpRH",
-      "status": "review",
-      "numbers": [],
-      "method": null,
+      "status": "matched",
+      "numbers": [
+        "28761"
+      ],
+      "method": "exact",
       "candidates": [
-        {
-          "number": "21153",
-          "title": "Diary",
-          "artist": "Alicia Keys(Feat.Tony!Toni!Tone!)"
-        },
-        {
-          "number": "21590",
-          "title": "Diary",
-          "artist": "Bread"
-        },
         {
           "number": "28761",
           "title": "DIARY",
@@ -6957,16 +6589,10 @@
       ],
       "addedAt": "2022-12-13T05:49:07Z",
       "url": "https://open.spotify.com/track/3Kb51Q3mdmhtN2dseVEIY8",
-      "status": "review",
+      "status": "unmatched",
       "numbers": [],
       "method": null,
-      "candidates": [
-        {
-          "number": "52453",
-          "title": "春を告げる",
-          "artist": "yama"
-        }
-      ]
+      "candidates": []
     },
     {
       "id": "2gHt1qR17OwhbgjdLTSNgc",
@@ -7015,16 +6641,10 @@
       ],
       "addedAt": "2022-12-13T04:17:42Z",
       "url": "https://open.spotify.com/track/4Lfm5HcL9BOiF45GCuk47X",
-      "status": "review",
+      "status": "unmatched",
       "numbers": [],
       "method": null,
-      "candidates": [
-        {
-          "number": "52499",
-          "title": "香水",
-          "artist": "瑛人"
-        }
-      ]
+      "candidates": []
     },
     {
       "id": "3woTYf8ZaPbMyS3ik5JcH1",
@@ -7060,16 +6680,10 @@
       ],
       "addedAt": "2022-12-13T02:04:57Z",
       "url": "https://open.spotify.com/track/3xSEWvU6rh4a8ZGbN965lY",
-      "status": "review",
+      "status": "unmatched",
       "numbers": [],
       "method": null,
-      "candidates": [
-        {
-          "number": "2269",
-          "title": "형",
-          "artist": "이승미"
-        }
-      ]
+      "candidates": []
     },
     {
       "id": "3mnZtsfxAb164rMQfp7yxO",
@@ -7079,21 +6693,10 @@
       ],
       "addedAt": "2022-12-13T02:04:54Z",
       "url": "https://open.spotify.com/track/3mnZtsfxAb164rMQfp7yxO",
-      "status": "review",
+      "status": "unmatched",
       "numbers": [],
       "method": null,
-      "candidates": [
-        {
-          "number": "22741",
-          "title": "Shower",
-          "artist": "Becky G"
-        },
-        {
-          "number": "17887",
-          "title": "Shower",
-          "artist": "길건"
-        }
-      ]
+      "candidates": []
     },
     {
       "id": "3rCJptQKkXrTx6qUXqz7dD",
@@ -7158,21 +6761,10 @@
       ],
       "addedAt": "2022-12-09T12:19:03Z",
       "url": "https://open.spotify.com/track/2FepbJr6icioTD6mZgEX6K",
-      "status": "review",
+      "status": "unmatched",
       "numbers": [],
       "method": null,
-      "candidates": [
-        {
-          "number": "35505",
-          "title": "Flashback",
-          "artist": "애프터스쿨"
-        },
-        {
-          "number": "82931",
-          "title": "Flashback",
-          "artist": "엔플라잉"
-        }
-      ]
+      "candidates": []
     },
     {
       "id": "3AWgKKHgPxv1fbQa1PBTlt",
@@ -7421,9 +7013,11 @@
       ],
       "addedAt": "2022-12-05T04:05:53Z",
       "url": "https://open.spotify.com/track/6WS4BOE25eqqbcqbWJnez9",
-      "status": "review",
-      "numbers": [],
-      "method": null,
+      "status": "matched",
+      "numbers": [
+        "68706"
+      ],
+      "method": "normalized",
       "candidates": [
         {
           "number": "68706",
@@ -7440,16 +7034,10 @@
       ],
       "addedAt": "2022-12-05T04:05:35Z",
       "url": "https://open.spotify.com/track/59SvswsfxIXboMr9cjfn1y",
-      "status": "review",
+      "status": "unmatched",
       "numbers": [],
       "method": null,
-      "candidates": [
-        {
-          "number": "16383",
-          "title": "마이동풍",
-          "artist": "배치기"
-        }
-      ]
+      "candidates": []
     },
     {
       "id": "3lpX53SJGrUhrXl0k2AB9B",
@@ -7472,9 +7060,11 @@
       ],
       "addedAt": "2022-12-04T08:22:53Z",
       "url": "https://open.spotify.com/track/0R8JLNP107Hr7V7lL9oh13",
-      "status": "review",
-      "numbers": [],
-      "method": null,
+      "status": "matched",
+      "numbers": [
+        "52469"
+      ],
+      "method": "exact",
       "candidates": [
         {
           "number": "52469",
@@ -7544,36 +7134,10 @@
       ],
       "addedAt": "2022-12-01T06:56:16Z",
       "url": "https://open.spotify.com/track/7aZm9Uq1lesRJCpv4tWQks",
-      "status": "review",
+      "status": "unmatched",
       "numbers": [],
       "method": null,
-      "candidates": [
-        {
-          "number": "15546",
-          "title": "광대",
-          "artist": "리쌍"
-        },
-        {
-          "number": "39824",
-          "title": "광대",
-          "artist": "미스미스터"
-        },
-        {
-          "number": "34873",
-          "title": "광대",
-          "artist": "박명수(Feat.김범수)"
-        },
-        {
-          "number": "44365",
-          "title": "광대",
-          "artist": "박서진"
-        },
-        {
-          "number": "87980",
-          "title": "광대",
-          "artist": "춘몽"
-        }
-      ]
+      "candidates": []
     },
     {
       "id": "0PvOE1S3su8A7C1Puhziqj",
@@ -7596,16 +7160,10 @@
       ],
       "addedAt": "2022-11-27T01:51:02Z",
       "url": "https://open.spotify.com/track/7gspVQa13prQbNABCRacwE",
-      "status": "review",
+      "status": "unmatched",
       "numbers": [],
       "method": null,
-      "candidates": [
-        {
-          "number": "17246",
-          "title": "Rendez Vous",
-          "artist": "코요태"
-        }
-      ]
+      "candidates": []
     },
     {
       "id": "5r8hIaf0VCNptCt8SRtxD9",
@@ -7615,9 +7173,11 @@
       ],
       "addedAt": "2022-11-26T15:32:44Z",
       "url": "https://open.spotify.com/track/5r8hIaf0VCNptCt8SRtxD9",
-      "status": "review",
-      "numbers": [],
-      "method": null,
+      "status": "matched",
+      "numbers": [
+        "68731"
+      ],
+      "method": "normalized",
       "candidates": [
         {
           "number": "68731",
@@ -7736,46 +7296,6 @@
       "numbers": [],
       "method": null,
       "candidates": [
-        {
-          "number": "96266",
-          "title": "GOOD DAY",
-          "artist": "MXM(브랜뉴보이즈)"
-        },
-        {
-          "number": "98589",
-          "title": "Good Day",
-          "artist": "pH-1,키드밀리,루피(Feat.팔로알토)(Prod. By 코드쿤스트)"
-        },
-        {
-          "number": "23541",
-          "title": "Good day",
-          "artist": "Surfaces"
-        },
-        {
-          "number": "25241",
-          "title": "Good Day",
-          "artist": "ZARD"
-        },
-        {
-          "number": "52065",
-          "title": "Good Day",
-          "artist": "동해(Feat.박재범,1iL)"
-        },
-        {
-          "number": "47867",
-          "title": "good day",
-          "artist": "씨잼(Feat.스윙스)"
-        },
-        {
-          "number": "19043",
-          "title": "Good Day",
-          "artist": "이성은(Feat.제이빅)"
-        },
-        {
-          "number": "35048",
-          "title": "Good Day",
-          "artist": "존박"
-        },
         {
           "number": "27299",
           "title": "Good Day (Japanese Ver.)",
@@ -7977,31 +7497,10 @@
       ],
       "addedAt": "2022-11-20T14:18:38Z",
       "url": "https://open.spotify.com/track/23F5idO5E81O3VatxedjQM",
-      "status": "review",
+      "status": "unmatched",
       "numbers": [],
       "method": null,
-      "candidates": [
-        {
-          "number": "15801",
-          "title": "Happiness",
-          "artist": "MRJ"
-        },
-        {
-          "number": "15401",
-          "title": "Happiness",
-          "artist": "가비엔제이"
-        },
-        {
-          "number": "12858",
-          "title": "Happiness",
-          "artist": "보아"
-        },
-        {
-          "number": "84485",
-          "title": "Happiness",
-          "artist": "허용별(허각,신용재,임한별)"
-        }
-      ]
+      "candidates": []
     },
     {
       "id": "4jQDaI7FRGaDB0llURpnNf",
@@ -8011,51 +7510,10 @@
       ],
       "addedAt": "2022-11-19T12:07:02Z",
       "url": "https://open.spotify.com/track/4jQDaI7FRGaDB0llURpnNf",
-      "status": "review",
+      "status": "unmatched",
       "numbers": [],
       "method": null,
-      "candidates": [
-        {
-          "number": "44563",
-          "title": "her",
-          "artist": "GOT7"
-        },
-        {
-          "number": "74026",
-          "title": "her",
-          "artist": "JVKE"
-        },
-        {
-          "number": "43496",
-          "title": "HER",
-          "artist": "김승민"
-        },
-        {
-          "number": "24229",
-          "title": "her",
-          "artist": "김효은"
-        },
-        {
-          "number": "97100",
-          "title": "Her",
-          "artist": "드럭레스토랑"
-        },
-        {
-          "number": "44559",
-          "title": "HER",
-          "artist": "민니((여자)아이들)"
-        },
-        {
-          "number": "48966",
-          "title": "HER",
-          "artist": "보이프렌드(김종섭,박현진)"
-        },
-        {
-          "number": "38787",
-          "title": "HER",
-          "artist": "블락비"
-        }
-      ]
+      "candidates": []
     },
     {
       "id": "5mdWIwsJAzR97ShGkt8gcR",
@@ -8079,31 +7537,10 @@
       ],
       "addedAt": "2022-11-19T05:42:04Z",
       "url": "https://open.spotify.com/track/33ZvABHS83cF1LCupoJTKQ",
-      "status": "review",
+      "status": "unmatched",
       "numbers": [],
       "method": null,
-      "candidates": [
-        {
-          "number": "87778",
-          "title": "외톨이",
-          "artist": "김학래"
-        },
-        {
-          "number": "33358",
-          "title": "외톨이",
-          "artist": "녹색지대"
-        },
-        {
-          "number": "17313",
-          "title": "외톨이",
-          "artist": "도현아"
-        },
-        {
-          "number": "31233",
-          "title": "외톨이",
-          "artist": "아웃사이더"
-        }
-      ]
+      "candidates": []
     },
     {
       "id": "6PN0ksdtnBOBLlXC6jzgjJ",
@@ -8140,16 +7577,10 @@
       ],
       "addedAt": "2022-11-19T05:41:22Z",
       "url": "https://open.spotify.com/track/1R6qeTvAvaxB7hydIYVIY8",
-      "status": "review",
+      "status": "unmatched",
       "numbers": [],
       "method": null,
-      "candidates": [
-        {
-          "number": "29699",
-          "title": "Okey Dokey",
-          "artist": "송민호,지코"
-        }
-      ]
+      "candidates": []
     },
     {
       "id": "77wmpTzmexp0gvyeQq45zV",
@@ -8253,36 +7684,10 @@
       ],
       "addedAt": "2022-11-17T11:52:11Z",
       "url": "https://open.spotify.com/track/4gM814NneKElxn37F5Ht7G",
-      "status": "review",
+      "status": "unmatched",
       "numbers": [],
       "method": null,
-      "candidates": [
-        {
-          "number": "76767",
-          "title": "last dance",
-          "artist": "(여자)아이들(Prod.GroovyRoom)"
-        },
-        {
-          "number": "82272",
-          "title": "Last Dance",
-          "artist": "YOUHA(유하)"
-        },
-        {
-          "number": "90292",
-          "title": "Last Dance",
-          "artist": "伍佰 & China Blue"
-        },
-        {
-          "number": "28984",
-          "title": "Last Dance",
-          "artist": "八王子P(Feat.初音ミク)"
-        },
-        {
-          "number": "48351",
-          "title": "Last Dance",
-          "artist": "빅뱅"
-        }
-      ]
+      "candidates": []
     },
     {
       "id": "0jpP8AlQLVtaMwA3vQYpYB",
@@ -8292,9 +7697,11 @@
       ],
       "addedAt": "2022-11-17T05:33:21Z",
       "url": "https://open.spotify.com/track/0jpP8AlQLVtaMwA3vQYpYB",
-      "status": "review",
-      "numbers": [],
-      "method": null,
+      "status": "matched",
+      "numbers": [
+        "68706"
+      ],
+      "method": "normalized",
       "candidates": [
         {
           "number": "68706",
@@ -8390,9 +7797,11 @@
       ],
       "addedAt": "2022-11-12T03:02:42Z",
       "url": "https://open.spotify.com/track/3izOZelMZaCC0MMabvssCw",
-      "status": "review",
-      "numbers": [],
-      "method": null,
+      "status": "matched",
+      "numbers": [
+        "27915"
+      ],
+      "method": "exact",
       "candidates": [
         {
           "number": "27915",
@@ -8456,9 +7865,11 @@
       ],
       "addedAt": "2022-11-12T02:16:09Z",
       "url": "https://open.spotify.com/track/4HgsPAX3MmMgIT60hJ4W4U",
-      "status": "review",
-      "numbers": [],
-      "method": null,
+      "status": "matched",
+      "numbers": [
+        "28942"
+      ],
+      "method": "exact",
       "candidates": [
         {
           "number": "28942",
@@ -8488,9 +7899,11 @@
       ],
       "addedAt": "2022-11-12T02:16:01Z",
       "url": "https://open.spotify.com/track/2vjY3jGKElvqXoaGNEuYef",
-      "status": "review",
-      "numbers": [],
-      "method": null,
+      "status": "matched",
+      "numbers": [
+        "68387"
+      ],
+      "method": "normalized",
       "candidates": [
         {
           "number": "68387",
@@ -8507,24 +7920,16 @@
       ],
       "addedAt": "2022-11-12T02:15:46Z",
       "url": "https://open.spotify.com/track/708feUe50Ed8N6zilSiSQM",
-      "status": "review",
-      "numbers": [],
-      "method": null,
+      "status": "matched",
+      "numbers": [
+        "52579"
+      ],
+      "method": "exact",
       "candidates": [
-        {
-          "number": "79223",
-          "title": "Caffeine",
-          "artist": "Lolo Zouai"
-        },
         {
           "number": "52579",
           "title": "Caffeine",
           "artist": "秋山黄色"
-        },
-        {
-          "number": "11449",
-          "title": "Caffeine",
-          "artist": "임현정"
         }
       ]
     },
@@ -8661,16 +8066,10 @@
       ],
       "addedAt": "2022-11-08T03:44:35Z",
       "url": "https://open.spotify.com/track/3tufpt8Z1tFb3opoj0hF0z",
-      "status": "review",
+      "status": "unmatched",
       "numbers": [],
       "method": null,
-      "candidates": [
-        {
-          "number": "33915",
-          "title": "마법의 성",
-          "artist": "윤도현밴드"
-        }
-      ]
+      "candidates": []
     },
     {
       "id": "4iJprGt1rt5iy0sxXXaRWn",
@@ -8718,16 +8117,10 @@
       ],
       "addedAt": "2022-11-08T03:44:25Z",
       "url": "https://open.spotify.com/track/27oV91lPtFZO7RPRFJ8csn",
-      "status": "review",
+      "status": "unmatched",
       "numbers": [],
       "method": null,
-      "candidates": [
-        {
-          "number": "35556",
-          "title": "KOREA",
-          "artist": "싸이"
-        }
-      ]
+      "candidates": []
     },
     {
       "id": "4x3D2HXv8CbtJKRPSI6RhS",
@@ -8750,15 +8143,12 @@
       ],
       "addedAt": "2022-11-08T03:37:09Z",
       "url": "https://open.spotify.com/track/4c94B5mvA6LdRx7BQNEJqs",
-      "status": "review",
-      "numbers": [],
-      "method": null,
+      "status": "matched",
+      "numbers": [
+        "52745"
+      ],
+      "method": "normalized",
       "candidates": [
-        {
-          "number": "83935",
-          "title": "Habit",
-          "artist": "I.M(아이엠)"
-        },
         {
           "number": "52745",
           "title": "Habit(映画 'ホリックxxxHOLiC' OST)",
@@ -8774,50 +8164,12 @@
       ],
       "addedAt": "2022-11-08T03:36:49Z",
       "url": "https://open.spotify.com/track/0ebezFH7RrGwMwJC5MQ4XF",
-      "status": "review",
-      "numbers": [],
-      "method": null,
+      "status": "matched",
+      "numbers": [
+        "28733"
+      ],
+      "method": "normalized",
       "candidates": [
-        {
-          "number": "25465",
-          "title": "Rain",
-          "artist": "SIAM SHADE"
-        },
-        {
-          "number": "20015",
-          "title": "Rain",
-          "artist": "Uriah Heep"
-        },
-        {
-          "number": "81368",
-          "title": "RAIN",
-          "artist": "기현(몬스타엑스)"
-        },
-        {
-          "number": "53942",
-          "title": "Rain",
-          "artist": "남우현"
-        },
-        {
-          "number": "53855",
-          "title": "Rain",
-          "artist": "러블리즈"
-        },
-        {
-          "number": "43671",
-          "title": "Rain",
-          "artist": "세븐틴"
-        },
-        {
-          "number": "24564",
-          "title": "Rain",
-          "artist": "죠지"
-        },
-        {
-          "number": "46049",
-          "title": "Rain",
-          "artist": "태연"
-        },
         {
           "number": "28733",
           "title": "RAIN(映画'メアリと魔女の花' 主題歌)",
@@ -8854,15 +8206,12 @@
       ],
       "addedAt": "2022-11-08T03:36:35Z",
       "url": "https://open.spotify.com/track/10O5X3cqISYWHbnEV9S4a9",
-      "status": "review",
-      "numbers": [],
-      "method": null,
+      "status": "matched",
+      "numbers": [
+        "52745"
+      ],
+      "method": "normalized",
       "candidates": [
-        {
-          "number": "83935",
-          "title": "Habit",
-          "artist": "I.M(아이엠)"
-        },
         {
           "number": "52745",
           "title": "Habit(映画 'ホリックxxxHOLiC' OST)",
@@ -8878,9 +8227,11 @@
       ],
       "addedAt": "2022-11-08T03:35:01Z",
       "url": "https://open.spotify.com/track/17rhDgnYYryQU4uS71ZxFu",
-      "status": "review",
-      "numbers": [],
-      "method": null,
+      "status": "matched",
+      "numbers": [
+        "68697"
+      ],
+      "method": "normalized",
       "candidates": [
         {
           "number": "68697",
@@ -8924,16 +8275,10 @@
       ],
       "addedAt": "2022-11-06T23:08:08Z",
       "url": "https://open.spotify.com/track/3ZGLU3boyl9emMo2Jlr5Gr",
-      "status": "review",
+      "status": "unmatched",
       "numbers": [],
       "method": null,
-      "candidates": [
-        {
-          "number": "68089",
-          "title": "パプリカ",
-          "artist": "Foorin"
-        }
-      ]
+      "candidates": []
     },
     {
       "id": "77MZ7AjVSk2iYs1FKaj9nY",
@@ -8956,9 +8301,11 @@
       ],
       "addedAt": "2022-11-04T15:06:02Z",
       "url": "https://open.spotify.com/track/1uveEvgKX4irLcp1BUTIFD",
-      "status": "review",
-      "numbers": [],
-      "method": null,
+      "status": "matched",
+      "numbers": [
+        "68693"
+      ],
+      "method": "normalized",
       "candidates": [
         {
           "number": "68693",
@@ -9028,9 +8375,11 @@
       ],
       "addedAt": "2022-11-02T06:57:43Z",
       "url": "https://open.spotify.com/track/04niDJQ3mzjkwzvid0Otoi",
-      "status": "review",
-      "numbers": [],
-      "method": null,
+      "status": "matched",
+      "numbers": [
+        "68970"
+      ],
+      "method": "normalized",
       "candidates": [
         {
           "number": "68970",
@@ -9047,9 +8396,11 @@
       ],
       "addedAt": "2022-10-31T05:55:58Z",
       "url": "https://open.spotify.com/track/3sgJTMHqDwxfsBIMqvkXKE",
-      "status": "review",
-      "numbers": [],
-      "method": null,
+      "status": "matched",
+      "numbers": [
+        "68270"
+      ],
+      "method": "exact",
       "candidates": [
         {
           "number": "68270",
@@ -9242,9 +8593,11 @@
       ],
       "addedAt": "2022-10-25T06:02:20Z",
       "url": "https://open.spotify.com/track/1gUAX2ImxDsB3YDcyxMXlB",
-      "status": "review",
-      "numbers": [],
-      "method": null,
+      "status": "matched",
+      "numbers": [
+        "68000"
+      ],
+      "method": "normalized",
       "candidates": [
         {
           "number": "68000",
@@ -9261,9 +8614,11 @@
       ],
       "addedAt": "2022-10-24T06:54:56Z",
       "url": "https://open.spotify.com/track/1OioUJP7AHeHKONLJ8fDu2",
-      "status": "review",
-      "numbers": [],
-      "method": null,
+      "status": "matched",
+      "numbers": [
+        "68043"
+      ],
+      "method": "exact",
       "candidates": [
         {
           "number": "68043",
@@ -9399,16 +8754,10 @@
       ],
       "addedAt": "2022-10-23T11:01:30Z",
       "url": "https://open.spotify.com/track/3DafJLG3hayFxP2N6UnnQD",
-      "status": "review",
+      "status": "unmatched",
       "numbers": [],
       "method": null,
-      "candidates": [
-        {
-          "number": "27928",
-          "title": "恋音と雨空",
-          "artist": "AAA"
-        }
-      ]
+      "candidates": []
     },
     {
       "id": "7dOGSR13vk5532IuIgKO4T",
@@ -9494,9 +8843,11 @@
       ],
       "addedAt": "2022-10-22T20:17:31Z",
       "url": "https://open.spotify.com/track/6DJufb1am2ldhryvhP3dpC",
-      "status": "review",
-      "numbers": [],
-      "method": null,
+      "status": "matched",
+      "numbers": [
+        "27945"
+      ],
+      "method": "exact",
       "candidates": [
         {
           "number": "27945",
@@ -9513,9 +8864,11 @@
       ],
       "addedAt": "2022-10-22T19:30:23Z",
       "url": "https://open.spotify.com/track/6JTUCs01Y8POQjeh5lDvlo",
-      "status": "review",
-      "numbers": [],
-      "method": null,
+      "status": "matched",
+      "numbers": [
+        "27941"
+      ],
+      "method": "exact",
       "candidates": [
         {
           "number": "27941",
@@ -9559,9 +8912,11 @@
       ],
       "addedAt": "2022-10-22T03:43:54Z",
       "url": "https://open.spotify.com/track/3ILWwi1JNj3NGuuf6DzYxN",
-      "status": "review",
-      "numbers": [],
-      "method": null,
+      "status": "matched",
+      "numbers": [
+        "28983"
+      ],
+      "method": "exact",
       "candidates": [
         {
           "number": "28983",
@@ -9604,9 +8959,11 @@
       ],
       "addedAt": "2022-10-21T06:24:37Z",
       "url": "https://open.spotify.com/track/1Xj4xUg0FaH9b5Vc1JjMt2",
-      "status": "review",
-      "numbers": [],
-      "method": null,
+      "status": "matched",
+      "numbers": [
+        "68357"
+      ],
+      "method": "exact",
       "candidates": [
         {
           "number": "68357",
@@ -9637,10 +8994,18 @@
       ],
       "addedAt": "2022-10-20T10:40:10Z",
       "url": "https://open.spotify.com/track/4se7FxPLJQftnmHCF5qL2B",
-      "status": "unmatched",
-      "numbers": [],
-      "method": null,
-      "candidates": []
+      "status": "matched",
+      "numbers": [
+        "68019"
+      ],
+      "method": "normalized",
+      "candidates": [
+        {
+          "number": "68019",
+          "title": "海の幽霊(海獣の子供 OST)",
+          "artist": "米津玄師"
+        }
+      ]
     },
     {
       "id": "6y9aL2ilkD6UkOq2QJeNyi",
@@ -9689,10 +9054,18 @@
       ],
       "addedAt": "2022-10-20T10:38:15Z",
       "url": "https://open.spotify.com/track/6H0PLsSYMzDOqhLgyOlzIj",
-      "status": "unmatched",
-      "numbers": [],
-      "method": null,
-      "candidates": []
+      "status": "matched",
+      "numbers": [
+        "68300"
+      ],
+      "method": "normalized",
+      "candidates": [
+        {
+          "number": "68300",
+          "title": "感電(テーマ'MIU404' OST)",
+          "artist": "米津玄師"
+        }
+      ]
     },
     {
       "id": "1rdr5D1dSqbEmLa97l36NZ",
@@ -9702,10 +9075,18 @@
       ],
       "addedAt": "2022-10-20T10:38:06Z",
       "url": "https://open.spotify.com/track/1rdr5D1dSqbEmLa97l36NZ",
-      "status": "unmatched",
-      "numbers": [],
-      "method": null,
-      "candidates": []
+      "status": "matched",
+      "numbers": [
+        "52481"
+      ],
+      "method": "normalized",
+      "candidates": [
+        {
+          "number": "52481",
+          "title": "POP SONG(PlayStation CM)",
+          "artist": "米津玄師"
+        }
+      ]
     },
     {
       "id": "3tw4Jysd48kMcKsdnGYLee",
@@ -9715,9 +9096,11 @@
       ],
       "addedAt": "2022-10-20T10:38:00Z",
       "url": "https://open.spotify.com/track/3tw4Jysd48kMcKsdnGYLee",
-      "status": "review",
-      "numbers": [],
-      "method": null,
+      "status": "matched",
+      "numbers": [
+        "52430"
+      ],
+      "method": "exact",
       "candidates": [
         {
           "number": "52430",
@@ -9835,61 +9218,10 @@
       ],
       "addedAt": "2022-10-13T09:25:31Z",
       "url": "https://open.spotify.com/track/7AqUE5AY514dbzeOAfJRa0",
-      "status": "review",
+      "status": "unmatched",
       "numbers": [],
       "method": null,
-      "candidates": [
-        {
-          "number": "83708",
-          "title": "LOSER",
-          "artist": "AB6IX(에이비식스)"
-        },
-        {
-          "number": "73451",
-          "title": "Loser",
-          "artist": "BECK"
-        },
-        {
-          "number": "23979",
-          "title": "Loser",
-          "artist": "Charlie Puth"
-        },
-        {
-          "number": "79969",
-          "title": "Loser",
-          "artist": "Cil"
-        },
-        {
-          "number": "74160",
-          "title": "Loser",
-          "artist": "Tame Impala"
-        },
-        {
-          "number": "87409",
-          "title": "Loser",
-          "artist": "마크(MARK)"
-        },
-        {
-          "number": "29214",
-          "title": "Loser",
-          "artist": "빅뱅"
-        },
-        {
-          "number": "15799",
-          "title": "Loser",
-          "artist": "슈가도넛"
-        },
-        {
-          "number": "87716",
-          "title": "Loser",
-          "artist": "진(Feat.YENA(최예나))"
-        },
-        {
-          "number": "76693",
-          "title": "losER",
-          "artist": "치즈"
-        }
-      ]
+      "candidates": []
     },
     {
       "id": "2N1Gc90q9I4bbvpAmxptmw",
@@ -10055,24 +9387,16 @@
       ],
       "addedAt": "2022-10-12T05:48:02Z",
       "url": "https://open.spotify.com/track/04TshWXkhV1qkqHzf31Hn6",
-      "status": "review",
-      "numbers": [],
-      "method": null,
+      "status": "matched",
+      "numbers": [
+        "28822"
+      ],
+      "method": "normalized",
       "candidates": [
         {
-          "number": "93841",
-          "title": "Lemon",
-          "artist": "ADOY"
-        },
-        {
-          "number": "23131",
-          "title": "Lemon",
-          "artist": "N.E.R.D.,Rihanna"
-        },
-        {
-          "number": "84131",
-          "title": "Lemon",
-          "artist": "빈지노"
+          "number": "28822",
+          "title": "Lemon(ドラマ'アンナチュラル' OST)",
+          "artist": "米津玄師"
         }
       ]
     },
@@ -10132,10 +9456,18 @@
       ],
       "addedAt": "2022-10-11T23:32:24Z",
       "url": "https://open.spotify.com/track/3khEEPRyBeOUabbmOPJzAG",
-      "status": "unmatched",
-      "numbers": [],
-      "method": null,
-      "candidates": []
+      "status": "matched",
+      "numbers": [
+        "68677"
+      ],
+      "method": "normalized",
+      "candidates": [
+        {
+          "number": "68677",
+          "title": "KICK BACK( 'チェンソーマン' OP)",
+          "artist": "米津玄師"
+        }
+      ]
     }
   ]
 }
