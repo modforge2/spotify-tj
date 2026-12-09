@@ -1,5 +1,6 @@
 import { eligibleChoices, filterTracks, pickDifferent } from './selection.js';
 import { approvalUrl, makeDecision, parseDecisions, reconcileDecisions, serializeDecisions } from './decisions.js';
+import { emptyHistory, parseHistory, recordPick, remainingChoices } from './random-history.js';
 
 const $ = selector => document.querySelector(selector);
 let config = { repositoryUrl: $('#repo-link').href, libraryUrl: './data/library.json', pageSize: 50 };
@@ -7,6 +8,8 @@ let library = { tracks: [], updatedAt: null };
 let sourceLibrary = library;
 let decisions = {};
 let decisionStorageKey;
+let randomStorageKey;
+let randomHistory = emptyHistory();
 let status = 'all';
 let selected = null;
 let visibleLimit = config.pageSize;
@@ -125,14 +128,31 @@ function renderPick() {
 
 function updateRandomButton() {
   const choices = eligibleChoices(filtered());
-  const others = choices.filter(choice => choice.number !== selected?.number);
+  const others = remainingChoices(choices, randomHistory, selected?.number);
   $('#random-button').disabled = !others.length || loading;
+  $('#no-repeat').checked = randomHistory.enabled;
+  $('#no-repeat').disabled = !loaded || loading;
+  $('#reset-random').disabled = !loaded || loading || !randomHistory.trackIds.length;
   $('#random-button span').textContent = selected ? '다른 곡 뽑기' : '랜덤으로 한 곡 뽑기';
   $('#random-note').textContent = choices.length === 0
     ? '현재 목록에 확정된 TJ 번호가 없습니다'
     : others.length === 0
-      ? '다른 번호가 없습니다 · 필터를 바꾸면 더 고를 수 있어요'
-      : `현재 목록의 ${choices.length}개 번호에서 선택 · 직전 번호 제외`;
+      ? randomHistory.enabled
+        ? '현재 목록의 곡을 모두 뽑았어요 · 기록 리셋 또는 필터 변경'
+        : '다른 번호가 없습니다 · 필터를 바꾸면 더 고를 수 있어요'
+      : randomHistory.enabled
+        ? `${others.length}개 번호 남음 · 나온 곡은 리셋 전까지 제외`
+        : `현재 목록의 ${choices.length}개 번호에서 선택 · 직전 번호 제외`;
+}
+
+function saveRandomHistory() {
+  try {
+    localStorage.setItem(randomStorageKey, JSON.stringify(randomHistory));
+    $('#random-storage-note').hidden = true;
+  } catch {
+    $('#random-storage-note').textContent = '브라우저에 저장하지 못해 이 탭에서만 기록이 유지됩니다. 새로고침하면 최근 기록이 사라질 수 있습니다.';
+    $('#random-storage-note').hidden = false;
+  }
 }
 
 async function copyNumber(number, button) {
@@ -269,10 +289,26 @@ async function load() {
 }
 
 $('#random-button').addEventListener('click', () => {
-  const next = pickDifferent(eligibleChoices(filtered()), selected?.number);
+  const next = pickDifferent(remainingChoices(eligibleChoices(filtered()), randomHistory, selected?.number), selected?.number);
   if (!next) return;
   selected = next;
+  randomHistory = recordPick(randomHistory, next);
+  saveRandomHistory();
   $('#copy-number').textContent = '번호 복사';
+  renderPick();
+  updateRandomButton();
+});
+$('#no-repeat').addEventListener('change', event => {
+  randomHistory = { ...randomHistory, enabled: event.target.checked };
+  saveRandomHistory();
+  updateRandomButton();
+});
+$('#reset-random').addEventListener('click', () => {
+  randomHistory = emptyHistory(randomHistory.enabled);
+  saveRandomHistory();
+  selected = null;
+  $('#copy-number').textContent = '번호 복사';
+  $('#copy-status').textContent = '뽑기 기록을 리셋했습니다. 모든 곡을 다시 뽑을 수 있습니다.';
   renderPick();
   updateRandomButton();
 });
@@ -291,6 +327,18 @@ document.querySelectorAll('.filter').forEach(button => button.addEventListener('
 $('#load-more').addEventListener('click', () => { visibleLimit += config.pageSize; render(); });
 $('#reload-button').addEventListener('click', load);
 window.addEventListener('storage', event => {
+  if (event.key === randomStorageKey && loaded) {
+    try { randomHistory = parseHistory(event.newValue); }
+    catch {
+      $('#random-storage-note').textContent = '다른 탭의 뽑기 기록을 읽지 못했습니다. 현재 탭의 기록은 유지됩니다.';
+      $('#random-storage-note').hidden = false;
+      return;
+    }
+    // A reset in another tab should also make the displayed number eligible.
+    if (!randomHistory.trackIds.length) { selected = null; renderPick(); }
+    updateRandomButton();
+    return;
+  }
   if (event.key !== decisionStorageKey || !loaded) return;
   try { decisions = parseDecisions(event.newValue); }
   catch { decisionMessage('다른 탭의 확정 내역을 읽지 못했습니다.'); return; }
@@ -314,6 +362,12 @@ try {
   $('#repo-link').href = repo.href;
   $('#setup-link').href = `${repo.href}#최초-연결`;
   decisionStorageKey = config.decisionStorageKey ?? `spotify-tj:decisions:${repo.href}`;
+  randomStorageKey = config.randomStorageKey ?? `spotify-tj:random-history:${repo.href}`;
+  try { randomHistory = parseHistory(localStorage.getItem(randomStorageKey)); }
+  catch {
+    $('#random-storage-note').textContent = '저장된 뽑기 기록을 읽지 못해 새 기록으로 시작합니다.';
+    $('#random-storage-note').hidden = false;
+  }
   try { decisions = parseDecisions(localStorage.getItem(decisionStorageKey)); }
   catch { decisionMessage('브라우저 확정 내역을 읽지 못했습니다. GitHub에 저장된 목록은 정상적으로 불러옵니다.'); }
   visibleLimit = config.pageSize;

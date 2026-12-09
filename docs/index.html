@@ -56,7 +56,12 @@
           </div>
           <button id="random-button" class="random-button" disabled><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 6h3c5 0 7 12 12 12h3M17 14l4 4-4 4M3 18h3c2 0 3-2 4-4M14 9c1-2 2-3 4-3h3M17 2l4 4-4 4"/></svg><span>랜덤으로 한 곡 뽑기</span><span aria-hidden="true">↗</span></button>
           <div class="pick-actions"><button id="copy-number" class="text-button" disabled>번호 복사</button><a id="pick-spotify" hidden target="_blank" rel="noopener noreferrer">Spotify에서 듣기 ↗</a></div>
-          <p id="random-note" class="small-note">확정된 TJ 번호만 · 직전 번호는 제외</p>
+          <div class="random-options">
+            <label for="no-repeat"><input id="no-repeat" type="checkbox" disabled>한 번 나온 곡 제외</label>
+            <button id="reset-random" class="text-button" disabled>뽑기 기록 리셋</button>
+          </div>
+          <p id="random-note" class="small-note" role="status">확정된 TJ 번호만 · 직전 번호는 제외</p>
+          <p id="random-storage-note" class="small-note" role="status" hidden></p>
           <p id="copy-status" class="sr-only" role="status"></p>
         </section>
 
