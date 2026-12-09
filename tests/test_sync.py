@@ -24,7 +24,7 @@ def spotify_item(index):
 class MatchingTests(unittest.TestCase):
     def test_same_title_different_artist_does_not_match(self):
         result = match_track(TRACK, CANDIDATES[:1], ALIASES)
-        self.assertEqual(result['status'], 'review')
+        self.assertEqual(result['status'], 'unmatched')
         self.assertEqual(result['numbers'], [])
 
     def test_artist_alias_selects_correct_number(self):

@@ -3,7 +3,7 @@
 Spotify 좋아요 곡을 TJ 노래방 리스트로. [웹사이트](https://modforge2.github.io/spotify-tj/) · [동기화 실행 기록](https://github.com/modforge2/spotify-tj/actions)
 
 - 매주 **금요일 오전 9시, 한국 시간**에 현재 좋아요 목록 전체를 가져옵니다.
-- 제목과 가수가 일치하는 TJ 번호를 저장합니다. 중복 후보·번역 제목은 확인 필요로 표시합니다.
+- OST·작품 설명을 제외한 제목과 아티스트를 함께 비교합니다. 일본어 가나와 로마자 표기, 등록된 활동명 별칭도 같은 아티스트로 인식합니다.
 - **랜덤으로 한 곡 뽑기**는 현재 검색·필터 안에서 선택하고, 바로 직전 TJ 번호는 다시 뽑지 않습니다.
 - 검색, 번호 복사, Spotify 링크, 모바일 화면을 지원합니다.
 - 실패 시 기존 목록·사이트를 유지합니다. 성공한 스냅샷은 `docs/data/library.json`과 Git 커밋 이력에 남습니다. 별도 백업 파일은 만들지 않습니다.
@@ -53,10 +53,12 @@ GitHub 예약 실행은 지연될 수 있습니다. 공개 저장소에 60일간
 TJ 검색 데이터는 [Manana Karaoke API](https://api.manana.kr/karaoke/song/missing)의 `GET /karaoke/song/{title}/tj.json`을 사용합니다. TJ 공식 API가 아닌 제3자 데이터라 최신성·정확성을 보장하지 않습니다. 번호가 중요한 경우 TJ 기기에서도 확인하세요.
 
 - 대소문자, 공백, 문장부호와 유니코드 표기 차이를 정규화합니다.
-- 가수·곡명 별칭은 `config/aliases.json`으로 설정합니다. 예: `BTS` ↔ `방탄소년단`.
+- 제목에 붙은 OST, 애니메이션 OP/ED, CM, 작품명 설명은 검색·비교에서 제외합니다. 화면에는 Spotify 원래 제목을 표시합니다. Live, Remix, Radio Edit, 언어별 버전, THE FIRST TAKE와 제목 자체의 괄호는 유지합니다.
+- 히라가나·가타카나 이름은 로마자 표기와 양방향 비교합니다. 예: `まふまふ` ↔ `Mafumafu`, `ヒトリエ` ↔ `Hitorie`, `なとり` ↔ `natori`. 부분 문자열이나 발음이 비슷하다는 이유만으로 합치지 않습니다.
+- 한자 이름의 읽기나 활동명은 자동 추측하지 않고 `config/aliases.json`의 별칭을 사용합니다. 예: `Kenshi Yonezu` ↔ `米津玄師`, `ZUTOMAYO` ↔ `ずっと真夜中でいいのに。`, `Sanghee` ↔ `さんひ`. 가수·곡명 별칭은 이 파일에서 추가할 수 있습니다.
 - 제목+가수 일치 후보가 하나일 때만 자동 확정합니다. 동명이곡, 다른 가수, 라이브·리믹스 등 다른 버전을 임의로 합치지 않습니다.
-- 제목에 `/`가 있으면 TJ API가 404를 반환하므로 검색에는 제목의 가장 긴 구간을 사용합니다. 확정할 때는 원래 전체 제목과 가수를 비교합니다. 검색 가능한 문자가 없는 제목은 미확인으로 남기며 수동 지정할 수 있습니다.
-- 여러 일치 후보나 유사 후보는 **확인 필요**, 검색 결과가 없으면 **미확인**입니다. 미확인은 TJ 미수록을 뜻하지 않습니다.
+- 제목에 `/`가 있으면 TJ API가 404를 반환하므로 검색에는 제목의 가장 긴 구간을 사용합니다. 확정할 때는 부가설명을 제외한 전체 제목과 가수를 비교합니다. 검색 가능한 문자가 없는 제목은 미확인으로 남기며 수동 지정할 수 있습니다.
+- 같은 아티스트의 여러 번호·다른 버전·해결되지 않은 제목 차이는 **확인 필요**입니다. 다른 아티스트의 동명이곡만 나오거나 검색 결과가 없으면 **미확인**입니다. 미확인은 TJ 미수록을 뜻하지 않습니다. 피처링 가수만 같다는 이유로 다른 가수의 커버를 확정하지 않습니다.
 - 수동 확정은 `config/overrides.json`에서 Spotify 트랙 ID로 지정합니다. 확정할 번호가 없다는 뜻은 빈 `numbers` 배열입니다.
 
   ```json
@@ -69,15 +71,18 @@ TJ 검색 데이터는 [Manana Karaoke API](https://api.manana.kr/karaoke/song/m
 
 ## 개발·설정
 
-Python 표준 라이브러리와 브라우저 기본 기능만 사용합니다. 앱 실행용 외부 패키지 설치나 빌드는 없습니다.
+웹사이트는 정적 파일이며 빌드가 필요 없습니다. 동기화·테스트에는 일본어 로마자 변환용 `pykakasi`와 고정 버전 의존성을 사용합니다. GitHub Actions에서 자동 설치합니다. 최초 Spotify 인증 스크립트는 추가 Python 패키지 없이 실행할 수 있습니다.
 
 ```sh
+python -m pip install -r requirements.txt
 python -m http.server 3000 --directory docs
 python -m unittest discover -s tests -p 'test_*.py' -v
 npm test
 ```
 
 `config/settings.json`에서 저장소, Client ID, OAuth 주소, Spotify/TJ API 주소, 출력 파일, 별칭·수정 파일 경로와 요청 제한 시간을 바꿀 수 있습니다. 별도 설정은 `--config`, 출력은 `--output` 인수로 지정합니다. `docs/config.json`은 웹사이트의 저장소 링크·목록 JSON 주소·페이지 크기 설정입니다. 다른 저장소로 옮길 경우 이 두 파일과 README 링크를 함께 바꾸세요.
+
+부가설명 규칙을 변경하려면 `config/aliases.json`에 `matching.description_pattern`과 `matching.version_pattern` 정규식을 지정할 수 있습니다. 기본 규칙은 `scripts/matching.py`에 있습니다. 버전 구분을 지우는 규칙은 서로 다른 녹음을 합칠 수 있으므로 테스트를 함께 확인하세요.
 
 주간 실행은 `.github/workflows/site.yml`의 `0 0 * * 5` (UTC)입니다. 브라우저에서 타이머·폴링·Heartbeat를 사용하지 않습니다. 실패한 API 요청은 기존 데이터를 덮어쓰지 않고 실행을 실패시킵니다. Spotify가 갱신 토큰을 교체하거나 인증을 해제하면 연결 스크립트를 다시 실행해야 합니다.
 

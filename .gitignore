@@ -4,5 +4,6 @@ __pycache__/
 .env.*
 !.env.example
 node_modules/
+.venv/
 test-results/
 .DS_Store

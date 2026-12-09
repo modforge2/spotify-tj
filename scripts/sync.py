@@ -1,6 +1,6 @@
 """Fetch the complete Spotify library, match TJ entries, atomically save a snapshot.
 
-Only Python's standard library is required. A failed upstream request never
+A failed upstream request never
 publishes an empty or partial library. Credentials are never included in output.
 """
 import argparse
@@ -12,10 +12,11 @@ from pathlib import Path
 import re
 import sys
 import tempfile
-import unicodedata
 from urllib.error import HTTPError, URLError
 from urllib.parse import quote, urlencode, urlsplit
 from urllib.request import Request, urlopen
+
+from matching import normalize, same_artist, strip_title_description, title_forms
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -28,33 +29,12 @@ def read_json(path):
     return json.loads(Path(path).read_text(encoding="utf-8"))
 
 
-def normalize(value):
-    return "".join(c for c in unicodedata.normalize("NFKC", value).casefold() if c.isalnum())
-
-
-def equivalents(value, groups):
-    normalized = normalize(value)
-    values = {normalized}
-    for group in groups:
-        forms = {normalize(item) for item in group}
-        if normalized in forms:
-            values.update(forms)
-    return values
-
-
 def search_title(title):
     # Manana decodes path segments before routing: even an encoded slash (%2F)
     # produces HTTP 404. Search a literal substring, then match the original
     # full title below. Never send empty/dot-only paths to the API index route.
     parts = [part.strip() for part in re.split(r"[/\\]|%2f", title, flags=re.I)]
     return max((part for part in parts if normalize(part)), key=lambda part: len(normalize(part)), default=None)
-
-
-def same_artist(artists, singer, aliases):
-    # Full credit or delimited credit only: substring matching confuses e.g. IU/IU band.
-    credits = [singer, *re.split(r"[,/&;]|\bfeat\.?\s*|[()]", singer, flags=re.I)]
-    candidate = set().union(*(equivalents(c.strip(), aliases) for c in credits if c.strip()))
-    return any(equivalents(artist, aliases) & candidate for artist in artists)
 
 
 def clean_candidates(rows):
@@ -80,12 +60,15 @@ def match_track(track, candidates, aliases, override=None):
         if not isinstance(numbers, list) or not all(isinstance(n, str) and re.fullmatch(r"\d{1,6}", n) for n in numbers):
             raise SyncError("overrides.json의 numbers는 TJ 번호 문자열 배열이어야 합니다.")
         return {"status": "matched" if numbers else "unmatched", "numbers": list(dict.fromkeys(numbers)), "method": "manual", "candidates": []}
-    titles = equivalents(track["title"], aliases.get("titles", []))
-    exact = [c for c in candidates if normalize(c["title"]) in titles and same_artist(track["artists"], c["artist"], aliases.get("artists", []))]
+    titles = title_forms(track["title"], aliases)
+    same_artist_candidates = [c for c in candidates if same_artist(track["artists"], c["artist"], aliases.get("artists", []))]
+    exact = [c for c in same_artist_candidates if title_forms(c["title"], aliases) & titles]
     # More than one TJ recording is intentionally left for user review.
     if len(exact) == 1:
-        return {"status": "matched", "numbers": [exact[0]["number"]], "method": "exact", "candidates": exact}
-    related = [c for c in candidates if normalize(c["title"]) in titles or same_artist(track["artists"], c["artist"], aliases.get("artists", []))]
+        method = "exact" if normalize(exact[0]["title"]) == normalize(track["title"]) else "normalized"
+        return {"status": "matched", "numbers": [exact[0]["number"]], "method": method, "candidates": exact}
+    # A title belonging only to other artists is not a plausible candidate.
+    related = exact or same_artist_candidates
     return {"status": "review" if related else "unmatched", "numbers": [], "method": None, "candidates": related[:20]}
 
 
@@ -167,10 +150,11 @@ def build_library(config, token, aliases, overrides, request=request_json, repor
         if override is not None:
             candidates = []
         else:
-            queries = [track["title"]]
+            rules = aliases.get("matching", {})
+            queries = [strip_title_description(track["title"], rules)]
             for group in aliases.get("titles", []):
-                if normalize(track["title"]) in {normalize(v) for v in group}:
-                    queries.extend(group)
+                if title_forms(track["title"], aliases) & {normalize(strip_title_description(v, rules)) for v in group}:
+                    queries.extend(strip_title_description(value, rules) for value in group)
             candidates_by_number = {}
             for query in dict.fromkeys(search_title(title) for title in queries):
                 if query is None:
