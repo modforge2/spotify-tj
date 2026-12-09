@@ -65,6 +65,13 @@
           <div class="search-box"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 5 5"/></svg><label class="sr-only" for="search">곡, 아티스트 또는 TJ 번호 검색</label><input type="search" id="search" placeholder="곡, 아티스트 또는 TJ 번호 검색" autocomplete="off"><kbd>/</kbd></div>
           <div class="filters" role="group" aria-label="곡 상태 필터"><button class="filter active" data-status="all" aria-pressed="true">전체 <span id="filter-all">0</span></button><button class="filter" data-status="matched" aria-pressed="false">TJ 수록 <span id="filter-matched">0</span></button><button class="filter" data-status="review" aria-pressed="false">확인 필요 <span id="filter-review">0</span></button><button class="filter" data-status="unmatched" aria-pressed="false">미확인 <span id="filter-unmatched">0</span></button></div>
           <div class="list-caption"><span>TRACK / ARTIST</span><span>TJ NUMBER</span></div>
+          <p id="decision-message" class="decision-message" role="status" tabindex="-1" hidden></p>
+          <section id="pending-decisions" class="pending-decisions" aria-labelledby="pending-heading" hidden>
+            <h3 id="pending-heading">이 브라우저에서 확정 <span id="pending-count">0</span></h3>
+            <p>모든 기기와 주간 갱신에도 유지하려면 <strong>GitHub에 저장</strong>을 누르고, 열린 페이지에서 <strong>Create issue</strong>를 눌러 주세요. 저장소 소유자 계정으로 제출하면 자동 반영됩니다.</p>
+            <ul id="pending-list"></ul>
+            <p>반영 완료 후 요청이 닫힙니다. 위 새로고침 버튼으로 저장 결과를 불러오세요.</p>
+          </section>
           <div id="message" class="message" role="status">목록을 불러오고 있습니다.</div>
           <ol id="track-list" class="track-list"></ol>
           <button id="load-more" class="load-more" hidden>더 보기</button>

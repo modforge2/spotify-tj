@@ -1,8 +1,12 @@
 import { eligibleChoices, filterTracks, pickDifferent } from './selection.js';
+import { approvalUrl, makeDecision, parseDecisions, reconcileDecisions, serializeDecisions } from './decisions.js';
 
 const $ = selector => document.querySelector(selector);
 let config = { repositoryUrl: $('#repo-link').href, libraryUrl: './data/library.json', pageSize: 50 };
 let library = { tracks: [], updatedAt: null };
+let sourceLibrary = library;
+let decisions = {};
+let decisionStorageKey;
 let status = 'all';
 let selected = null;
 let visibleLimit = config.pageSize;
@@ -18,6 +22,83 @@ function element(tag, className, text) {
 
 function spotifyUrl(track) {
   return `https://open.spotify.com/track/${encodeURIComponent(track.id)}`;
+}
+
+function githubApprovalLink(track, numbers) {
+  const link = element('a', 'approval-link', 'GitHub에 저장 ↗');
+  link.href = approvalUrl(config.repositoryUrl, track, numbers);
+  link.target = '_blank';
+  link.rel = 'noopener noreferrer';
+  link.setAttribute('aria-label', `${track.title} 확정 번호를 모든 기기에 저장`);
+  return link;
+}
+
+function decisionMessage(message, fallbackTrack, fallbackNumbers) {
+  const node = $('#decision-message');
+  node.replaceChildren(document.createTextNode(message));
+  if (fallbackTrack) node.append(document.createTextNode(' '), githubApprovalLink(fallbackTrack, fallbackNumbers));
+  node.hidden = false;
+}
+
+function applyDecisions() {
+  const previousCount = Object.keys(decisions).length;
+  const result = reconcileDecisions(sourceLibrary.tracks, decisions);
+  decisions = result.pending;
+  library = { ...sourceLibrary, tracks: result.tracks };
+  if (result.removed) decisionMessage('후보가 바뀌거나 목록에서 삭제된 곡의 브라우저 확정을 해제했습니다. 최신 목록에서 다시 선택하세요.');
+  else if (Object.keys(decisions).length < previousCount) decisionMessage('GitHub 저장이 완료된 확정 번호를 불러왔습니다. 모든 기기에 반영되었습니다.');
+  // Acknowledged server decisions no longer need a local override.
+  try { localStorage.setItem(decisionStorageKey, serializeDecisions(decisions)); } catch { /* A fresh click reports storage failures explicitly. */ }
+}
+
+function renderDecisions() {
+  const entries = Object.entries(decisions);
+  $('#pending-decisions').hidden = entries.length === 0;
+  $('#pending-count').textContent = entries.length;
+  const list = $('#pending-list');
+  list.replaceChildren();
+  for (const [id, decision] of entries) {
+    const track = sourceLibrary.tracks.find(t => t.id === id);
+    if (!track) continue;
+    const row = element('li', 'pending-decision');
+    const label = element('div', 'pending-label');
+    label.append(element('strong', '', track.title), element('span', '', `TJ ${decision.numbers.join(' · ')}`));
+    const actions = element('div', 'decision-actions');
+    const undo = element('button', 'text-button', '브라우저 확정 취소');
+    undo.setAttribute('aria-label', `${track.title} 브라우저 확정 취소`);
+    undo.addEventListener('click', () => {
+      const next = { ...decisions };
+      delete next[id];
+      try { localStorage.setItem(decisionStorageKey, serializeDecisions(next)); }
+      catch { decisionMessage('브라우저 저장소에 접근할 수 없어 취소하지 못했습니다.'); return; }
+      decisions = next;
+      applyDecisions();
+      selected = null;
+      renderPick(); updateStats(); render();
+      decisionMessage(`${track.title}: 브라우저 확정을 취소했습니다. GitHub에 제출한 요청은 별도로 확인하세요.`);
+    });
+    actions.append(githubApprovalLink(track, decision.numbers), undo);
+    row.append(label, actions);
+    list.append(row);
+  }
+}
+
+function confirmNumbers(trackId, numbers) {
+  const track = sourceLibrary.tracks.find(t => t.id === trackId);
+  if (!track) return;
+  try {
+    const next = { ...decisions, [trackId]: makeDecision(track, numbers) };
+    localStorage.setItem(decisionStorageKey, serializeDecisions(next));
+    decisions = next;
+  } catch {
+    decisionMessage('이 브라우저에 저장하지 못했습니다. GitHub에서 직접 저장할 수 있습니다.', track, numbers);
+    return;
+  }
+  applyDecisions();
+  selected = null;
+  renderPick(); updateStats(); render();
+  decisionMessage(`${track.title}: TJ ${numbers.join(' · ')} 확정 완료. 이 브라우저에서 바로 사용할 수 있습니다.`);
+  $('#decision-message').focus();
 }
 
 function filtered() {
@@ -78,6 +159,9 @@ function renderTrack(track, index) {
   link.target = '_blank';
   link.rel = 'noopener noreferrer';
   info.append(link, element('p', 'track-artist', track.artists.join(', ')));
+  if (['manual', 'local-manual'].includes(track.method)) {
+    info.append(element('span', 'manual-badge', track.method === 'manual' ? '직접 확정' : '이 브라우저에서 확정'));
+  }
   row.append(info);
   if (track.status === 'matched') {
     const numbers = element('div', 'track-numbers');
@@ -92,20 +176,39 @@ function renderTrack(track, index) {
   } else {
     row.append(element('span', `track-status ${track.status}`, track.status === 'review' ? '확인 필요' : '미확인'));
   }
-  if (track.status === 'review' && track.candidates?.length) {
+  if ((track.status === 'review' || ['manual', 'local-manual'].includes(track.method)) && track.candidates?.length) {
     const details = element('details', 'candidate-detail');
-    details.append(element('summary', '', '후보 보기 · 아직 확정되지 않은 번호'));
-    const list = element('ul');
+    details.append(element('summary', '', track.status === 'review' ? '후보 보기 · 맞는 번호 확정하기' : '확정 번호 보기 / 다시 선택'));
+    const list = element('ul', 'candidate-list');
     for (const candidate of track.candidates) {
-      list.append(element('li', '', `${candidate.title} / ${candidate.artist} · TJ ${candidate.number}`));
+      const item = element('li', 'candidate-option');
+      const label = element('div', 'candidate-label');
+      label.append(element('strong', '', `TJ ${candidate.number}`), element('span', '', `${candidate.title} / ${candidate.artist}`));
+      const isChosen = track.status === 'matched' && track.numbers.length === 1 && track.numbers[0] === candidate.number;
+      const button = element('button', 'confirm-button', isChosen ? '확정됨 ✓' : '이 번호 확정');
+      button.disabled = isChosen;
+      button.setAttribute('aria-label', `${track.title} TJ ${candidate.number} ${isChosen ? '확정됨' : '확정'}`);
+      button.addEventListener('click', () => confirmNumbers(track.id, [candidate.number]));
+      item.append(label, button);
+      list.append(item);
     }
     details.append(list);
+    if (track.candidates.length > 1) {
+      const allNumbers = [...new Set(track.candidates.map(c => c.number))];
+      const allChosen = track.status === 'matched' && allNumbers.length === track.numbers.length && allNumbers.every(n => track.numbers.includes(n));
+      const all = element('button', 'confirm-button confirm-all', allChosen ? '모두 확정됨 ✓' : '후보 번호 모두 확정');
+      all.disabled = allChosen;
+      all.addEventListener('click', () => confirmNumbers(track.id, allNumbers));
+      details.append(all);
+    }
+    details.append(element('p', 'candidate-hint', '확정은 이 브라우저에 저장됩니다. 모든 기기에 반영하려면 GitHub에 저장하세요.'));
     row.append(details);
   }
   return row;
 }
 
 function render() {
+  renderDecisions();
   const tracks = filtered();
   $('#visible-count').textContent = tracks.length;
   $('#track-list').replaceChildren(...tracks.slice(0, visibleLimit).map(renderTrack));
@@ -147,7 +250,8 @@ async function load() {
     const response = await fetch(config.libraryUrl, { cache: 'no-store' });
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     const nextLibrary = validateLibrary(await response.json());
-    library = nextLibrary;
+    sourceLibrary = nextLibrary;
+    applyDecisions();
     loaded = true;
     selected = null;
     visibleLimit = config.pageSize;
@@ -186,6 +290,14 @@ document.querySelectorAll('.filter').forEach(button => button.addEventListener('
 }));
 $('#load-more').addEventListener('click', () => { visibleLimit += config.pageSize; render(); });
 $('#reload-button').addEventListener('click', load);
+window.addEventListener('storage', event => {
+  if (event.key !== decisionStorageKey || !loaded) return;
+  try { decisions = parseDecisions(event.newValue); }
+  catch { decisionMessage('다른 탭의 확정 내역을 읽지 못했습니다.'); return; }
+  applyDecisions();
+  selected = null;
+  renderPick(); updateStats(); render();
+});
 document.addEventListener('keydown', event => {
   if (event.key === '/' && !event.ctrlKey && !event.metaKey && !['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) {
     event.preventDefault(); $('#search').focus();
@@ -201,6 +313,9 @@ try {
   if (repo.protocol !== 'https:') throw new Error('저장소 주소 오류');
   $('#repo-link').href = repo.href;
   $('#setup-link').href = `${repo.href}#최초-연결`;
+  decisionStorageKey = config.decisionStorageKey ?? `spotify-tj:decisions:${repo.href}`;
+  try { decisions = parseDecisions(localStorage.getItem(decisionStorageKey)); }
+  catch { decisionMessage('브라우저 확정 내역을 읽지 못했습니다. GitHub에 저장된 목록은 정상적으로 불러옵니다.'); }
   visibleLimit = config.pageSize;
   await load();
 } catch {

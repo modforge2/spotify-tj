@@ -1702,9 +1702,11 @@
       ],
       "addedAt": "2025-04-02T03:59:35Z",
       "url": "https://open.spotify.com/track/7kZDgpf6ebA3dlgt0vdRv2",
-      "status": "review",
-      "numbers": [],
-      "method": null,
+      "status": "matched",
+      "numbers": [
+        "49045"
+      ],
+      "method": "manual",
       "candidates": [
         {
           "number": "49045",
@@ -2885,9 +2887,11 @@
       ],
       "addedAt": "2024-07-03T06:04:22Z",
       "url": "https://open.spotify.com/track/0nrRP2bk19rLc0orkWPQk2",
-      "status": "review",
-      "numbers": [],
-      "method": null,
+      "status": "matched",
+      "numbers": [
+        "22581"
+      ],
+      "method": "manual",
       "candidates": [
         {
           "number": "22581",
@@ -4005,9 +4009,11 @@
       ],
       "addedAt": "2023-08-11T23:36:27Z",
       "url": "https://open.spotify.com/track/53Hz9bD45MzeIRHqaBIctp",
-      "status": "review",
-      "numbers": [],
-      "method": null,
+      "status": "matched",
+      "numbers": [
+        "84327"
+      ],
+      "method": "manual",
       "candidates": [
         {
           "number": "84327",
@@ -6926,9 +6932,11 @@
       ],
       "addedAt": "2022-12-07T10:55:50Z",
       "url": "https://open.spotify.com/track/3oZ1DkKe2ZcvPh5Ffv6L0c",
-      "status": "review",
-      "numbers": [],
-      "method": null,
+      "status": "matched",
+      "numbers": [
+        "68756"
+      ],
+      "method": "manual",
       "candidates": [
         {
           "number": "68756",
@@ -7215,9 +7223,12 @@
       ],
       "addedAt": "2022-11-24T13:56:51Z",
       "url": "https://open.spotify.com/track/4Dr2hJ3EnVh2Aaot6fRwDO",
-      "status": "review",
-      "numbers": [],
-      "method": null,
+      "status": "matched",
+      "numbers": [
+        "24518",
+        "62742"
+      ],
+      "method": "manual",
       "candidates": [
         {
           "number": "24518",
@@ -7292,9 +7303,11 @@
       ],
       "addedAt": "2022-11-24T13:56:03Z",
       "url": "https://open.spotify.com/track/1SwZVVH9BnXtLRLi2cbFhw",
-      "status": "review",
-      "numbers": [],
-      "method": null,
+      "status": "matched",
+      "numbers": [
+        "27299"
+      ],
+      "method": "manual",
       "candidates": [
         {
           "number": "27299",
@@ -9469,5 +9482,6 @@
         }
       ]
     }
-  ]
+  ],
+  "decisionsUpdatedAt": "2026-12-09T03:10:34.156601+00:00"
 }

@@ -59,7 +59,7 @@ def match_track(track, candidates, aliases, override=None):
         numbers = override.get("numbers", [])
         if not isinstance(numbers, list) or not all(isinstance(n, str) and re.fullmatch(r"\d{1,6}", n) for n in numbers):
             raise SyncError("overrides.json의 numbers는 TJ 번호 문자열 배열이어야 합니다.")
-        return {"status": "matched" if numbers else "unmatched", "numbers": list(dict.fromkeys(numbers)), "method": "manual", "candidates": []}
+        return {"status": "matched" if numbers else "unmatched", "numbers": list(dict.fromkeys(numbers)), "method": "manual", "candidates": override.get("candidates", [])}
     titles = title_forms(track["title"], aliases)
     same_artist_candidates = [c for c in candidates if same_artist(track["artists"], c["artist"], aliases.get("artists", []))]
     exact = [c for c in same_artist_candidates if title_forms(c["title"], aliases) & titles]

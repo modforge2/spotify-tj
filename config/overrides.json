@@ -1,1 +1,86 @@
-{}
+{
+  "7kZDgpf6ebA3dlgt0vdRv2": {
+    "numbers": [
+      "49045"
+    ],
+    "candidates": [
+      {
+        "number": "49045",
+        "title": "늘(EVER)",
+        "artist": "Hebi"
+      }
+    ],
+    "confirmedAt": "2026-12-09T03:10:34.156395+00:00"
+  },
+  "0nrRP2bk19rLc0orkWPQk2": {
+    "numbers": [
+      "22581"
+    ],
+    "candidates": [
+      {
+        "number": "22581",
+        "title": "Wake Me Up(Radio Edit)",
+        "artist": "Avicii"
+      }
+    ],
+    "confirmedAt": "2026-12-09T03:10:34.156452+00:00"
+  },
+  "53Hz9bD45MzeIRHqaBIctp": {
+    "numbers": [
+      "84327"
+    ],
+    "candidates": [
+      {
+        "number": "84327",
+        "title": "순혈주의자(Pure Blood)",
+        "artist": "달의하루"
+      }
+    ],
+    "confirmedAt": "2026-12-09T03:10:34.156476+00:00"
+  },
+  "3oZ1DkKe2ZcvPh5Ffv6L0c": {
+    "numbers": [
+      "68756"
+    ],
+    "candidates": [
+      {
+        "number": "68756",
+        "title": "a.m.3:21- From THE FIRST TAKE",
+        "artist": "yama"
+      }
+    ],
+    "confirmedAt": "2026-12-09T03:10:34.156506+00:00"
+  },
+  "4Dr2hJ3EnVh2Aaot6fRwDO": {
+    "numbers": [
+      "24518",
+      "62742"
+    ],
+    "candidates": [
+      {
+        "number": "24518",
+        "title": "Blueming",
+        "artist": "IU"
+      },
+      {
+        "number": "62742",
+        "title": "Blueming",
+        "artist": "IU"
+      }
+    ],
+    "confirmedAt": "2026-12-09T03:10:34.156528+00:00"
+  },
+  "1SwZVVH9BnXtLRLi2cbFhw": {
+    "numbers": [
+      "27299"
+    ],
+    "candidates": [
+      {
+        "number": "27299",
+        "title": "Good Day (Japanese Ver.)",
+        "artist": "IU"
+      }
+    ],
+    "confirmedAt": "2026-12-09T03:10:34.156601+00:00"
+  }
+}

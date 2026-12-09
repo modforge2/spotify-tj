@@ -4,6 +4,8 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  issues:
+    types: [opened]
   schedule:
     # Friday 00:00 UTC = Friday 09:00 Asia/Seoul.
     - cron: '0 0 * * 5'
@@ -17,10 +19,14 @@ concurrency:
 
 jobs:
   prepare:
+    if: github.event_name != 'issues' || (github.event.issue.user.login == github.repository_owner && startsWith(github.event.issue.title, '[TJ 승인]'))
     runs-on: ubuntu-latest
     timeout-minutes: 30
     permissions:
       contents: write
+      issues: read
+    outputs:
+      applied_issue_numbers: ${{ steps.decisions.outputs.applied_issue_numbers }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -37,6 +43,11 @@ jobs:
         run: |
           python -m unittest discover -s tests -p 'test_*.py' -v
           npm test
+      - name: Apply owner-approved TJ decisions
+        id: decisions
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python scripts/apply_decisions.py
       - name: Update liked songs and TJ numbers
         if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
         env:
@@ -45,13 +56,13 @@ jobs:
           SPOTIFY_REFRESH_TOKEN: ${{ secrets.SPOTIFY_REFRESH_TOKEN }}
         run: python scripts/sync.py
       - name: Save snapshot to Git history
-        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || steps.decisions.outputs.applied_issue_numbers != ''
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add docs/data/library.json
+          git add docs/data/library.json config/overrides.json
           if ! git diff --cached --quiet; then
-            git commit -m 'data: update Spotify liked songs and TJ numbers'
+            git commit -m 'data: save Spotify songs and confirmed TJ numbers'
             git push origin HEAD:main
           fi
       - uses: actions/upload-pages-artifact@v3
@@ -71,3 +82,20 @@ jobs:
       - name: Publish GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+
+  close-approvals:
+    needs: [prepare, deploy]
+    if: needs.prepare.outputs.applied_issue_numbers != ''
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+    steps:
+      - name: Close approvals after successful publication
+        env:
+          GH_TOKEN: ${{ github.token }}
+          APPROVAL_NUMBERS: ${{ needs.prepare.outputs.applied_issue_numbers }}
+        run: |
+          IFS=',' read -ra issue_numbers <<< "$APPROVAL_NUMBERS"
+          for issue_number in "${issue_numbers[@]}"; do
+            gh issue close --repo "$GITHUB_REPOSITORY" "$issue_number"
+          done
