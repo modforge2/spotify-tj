@@ -1,9 +1,45 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-11T14:16:41.870133+00:00",
+  "updatedAt": "2026-12-18T04:37:06.917323+00:00",
   "source": "spotify",
   "skipped": 0,
   "tracks": [
+    {
+      "id": "5sMZm3jJiLgkbDOGSztRSY",
+      "title": "メランコリーキッチン",
+      "artists": [
+        "Kenshi Yonezu"
+      ],
+      "addedAt": "2026-12-17T03:24:14Z",
+      "url": "https://open.spotify.com/track/5sMZm3jJiLgkbDOGSztRSY",
+      "status": "matched",
+      "numbers": [
+        "52997"
+      ],
+      "method": "exact",
+      "candidates": [
+        {
+          "number": "52997",
+          "title": "メランコリーキッチン",
+          "artist": "米津玄師"
+        }
+      ]
+    },
+    {
+      "id": "1l2Jd4haFIUiIkBwkSagL9",
+      "title": "夏風に溶ける",
+      "artists": [
+        "MAISONdes",
+        "Riria.",
+        "南雲ゆうき"
+      ],
+      "addedAt": "2026-12-12T09:52:32Z",
+      "url": "https://open.spotify.com/track/1l2Jd4haFIUiIkBwkSagL9",
+      "status": "unmatched",
+      "numbers": [],
+      "method": null,
+      "candidates": []
+    },
     {
       "id": "7xdtz99BPhOREmzX5BfxX9",
       "title": "Irony",
